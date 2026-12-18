@@ -437,7 +437,7 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
 
     .fill-blank-instruction { display: block; margin-bottom: .55rem; }
     .fill-blank-list { margin: .25rem 0 0; padding-left: 1.65rem; display: grid; gap: .45rem; }
-    .fill-blank-list li { padding-left: .2rem; line-height: 1.65; }
+    .fill-blank-list li { padding-left: .2rem; line-height: 1.65; }\n    .fill-blank-label { font-weight: 650; margin-right: .2rem; }
     function formatQuestionText(question, language) {
       const isFillIn = /fill in the blanks|खाली ठाउँ भर्नुहोस्/i.test(question);
       if (!isFillIn) return question;
@@ -447,7 +447,7 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
       if (items.length < 2) return question;
 
       const intro = firstPart ? firstPart[0].trim() : (language === "ne" ? "खाली ठाउँ भर्नुहोस्:" : "Fill in the blanks:");
-      return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list" type="${language === "ne" ? "क" : "a"}">${items.map((item) => `<li>${item[2].trim()}</li>`).join("")}</ol>`;
+      return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list" type="a">${items.map((item) => `<li><span class="fill-blank-label">(${item[1]})</span> ${item[2].trim()}</li>`).join("")}</ol>`;
     }
 
     function renderExerciseCard(ch, ex) {
