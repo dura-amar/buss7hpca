@@ -1,0 +1,672 @@
+/* Application behaviour. Chapter metadata and exercise data are loaded separately. */
+const CHAPTERS = window.CHAPTERS;
+const EXERCISES_BY_CHAPTER = window.EXERCISES_BY_CHAPTER;
+const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER[ch.id] || []).length, 0);
+
+    // Persistence helpers via notebookAppApi
+    async function savePersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeChapterId: appState.activeChapterId,
+            languageMode: appState.languageMode,
+            viewScope: appState.viewScope,
+            practiceMode: appState.practiceMode,
+            reviewedIds: appState.reviewedIds,
+            bookmarkedIds: appState.bookmarkedIds
+          });
+        } catch (err) {
+          // Graceful fallback inside non-host environments
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeChapterId === `number` && saved.activeChapterId >= 1 && saved.activeChapterId <= 13) {
+              appState.activeChapterId = saved.activeChapterId;
+            }
+            if (saved.languageMode === `both` || saved.languageMode === `en` || saved.languageMode === `ne`) {
+              appState.languageMode = saved.languageMode;
+            }
+            if (saved.viewScope === `chapter` || saved.viewScope === `all`) {
+              appState.viewScope = saved.viewScope;
+            }
+            if (typeof saved.practiceMode === `boolean`) {
+              appState.practiceMode = saved.practiceMode;
+            }
+            if (Array.isArray(saved.reviewedIds)) {
+              appState.reviewedIds = saved.reviewedIds;
+            }
+            if (Array.isArray(saved.bookmarkedIds)) {
+              appState.bookmarkedIds = saved.bookmarkedIds;
+            }
+          }
+        } catch (err) {
+          // Ignore if unavailable
+        }
+      }
+    }
+
+    function announceStatus(msg) {
+      const live = document.getElementById(`live-status`);
+      if (live) live.textContent = msg;
+    }
+
+    // Hoisted interaction handlers
+    function selectChapter(chapterId) {
+      appState.activeChapterId = chapterId;
+      appState.viewScope = `chapter`;
+      appState.bookmarksOnly = false;
+      const bmkBtn = document.getElementById(`btn-bookmarks-only`);
+      if (bmkBtn) bmkBtn.setAttribute(`aria-pressed`, `false`);
+      syncControlButtons();
+      renderAll();
+      savePersistedState();
+      const ch = CHAPTERS.find((c) => c.id === chapterId);
+      if (ch) announceStatus(`Showing Chapter ${ch.id}: ${ch.titleEn}`);
+      const mainEl = document.getElementById(`main-content`);
+      if (mainEl) mainEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val.trim();
+      if (appState.searchQuery.length > 0 && appState.viewScope === `chapter`) {
+        appState.viewScope = `all`;
+        syncControlButtons();
+      }
+      renderStudyArea();
+    }
+
+    function handleStrandChange(val) {
+      appState.strandFilter = val;
+      if (val !== `all` && appState.viewScope === `chapter`) {
+        const currentCh = CHAPTERS.find((c) => c.id === appState.activeChapterId);
+        if (currentCh && currentCh.strand !== val) {
+          const firstMatch = CHAPTERS.find((c) => c.strand === val);
+          if (firstMatch) appState.activeChapterId = firstMatch.id;
+        }
+      }
+      renderRail();
+      renderMobileSelect();
+      renderStudyArea();
+    }
+
+    function handleTypeChange(val) {
+      appState.typeFilter = val;
+      renderStudyArea();
+    }
+
+    function setLanguageMode(mode) {
+      appState.languageMode = mode;
+      syncControlButtons();
+      renderStudyArea();
+      savePersistedState();
+    }
+
+    function setViewScope(scope) {
+      appState.viewScope = scope;
+      syncControlButtons();
+      renderStudyArea();
+      savePersistedState();
+    }
+
+    function toggleBookmarksOnly() {
+      appState.bookmarksOnly = !appState.bookmarksOnly;
+      const btn = document.getElementById(`btn-bookmarks-only`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(appState.bookmarksOnly));
+      if (appState.bookmarksOnly) {
+        appState.viewScope = `all`;
+        syncControlButtons();
+      }
+      renderStudyArea();
+    }
+
+    function togglePracticeMode() {
+      appState.practiceMode = !appState.practiceMode;
+      appState.revealedIds = [];
+      syncControlButtons();
+      renderStudyArea();
+      savePersistedState();
+      announceStatus(appState.practiceMode ? `Practice mode enabled. Answers hidden.` : `Practice mode disabled. All answers visible.`);
+    }
+
+    function toggleRevealAnswer(exId) {
+      const idx = appState.revealedIds.indexOf(exId);
+      if (idx === -1) {
+        appState.revealedIds.push(exId);
+      } else {
+        appState.revealedIds.splice(idx, 1);
+      }
+      renderStudyArea();
+    }
+
+    function toggleReviewed(exId) {
+      const idx = appState.reviewedIds.indexOf(exId);
+      if (idx === -1) {
+        appState.reviewedIds.push(exId);
+        announceStatus(`Marked exercise as reviewed.`);
+      } else {
+        appState.reviewedIds.splice(idx, 1);
+        announceStatus(`Removed reviewed mark.`);
+      }
+      renderMetrics();
+      renderRail();
+      renderStudyArea();
+      savePersistedState();
+    }
+
+    function toggleBookmark(exId) {
+      const idx = appState.bookmarkedIds.indexOf(exId);
+      if (idx === -1) {
+        appState.bookmarkedIds.push(exId);
+        announceStatus(`Saved exercise to bookmarks.`);
+      } else {
+        appState.bookmarkedIds.splice(idx, 1);
+        announceStatus(`Removed exercise from bookmarks.`);
+      }
+      renderMetrics();
+      renderStudyArea();
+      savePersistedState();
+    }
+
+    function markChapterReviewed(chapterId) {
+      const ch = CHAPTERS.find((c) => c.id === chapterId);
+      if (!ch) return;
+      const allReviewed = (EXERCISES_BY_CHAPTER[ch.id] || []).every((ex) => appState.reviewedIds.includes(ex.id));
+      if (allReviewed) {
+        (EXERCISES_BY_CHAPTER[ch.id] || []).forEach((ex) => {
+          const i = appState.reviewedIds.indexOf(ex.id);
+          if (i !== -1) appState.reviewedIds.splice(i, 1);
+        });
+      } else {
+        (EXERCISES_BY_CHAPTER[ch.id] || []).forEach((ex) => {
+          if (!appState.reviewedIds.includes(ex.id)) appState.reviewedIds.push(ex.id);
+        });
+      }
+      renderMetrics();
+      renderRail();
+      renderStudyArea();
+      savePersistedState();
+    }
+
+    function clearAllFilters() {
+      appState.searchQuery = ``;
+      appState.strandFilter = `all`;
+      appState.typeFilter = `all`;
+      appState.bookmarksOnly = false;
+      appState.viewScope = `chapter`;
+
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      const strandEl = document.getElementById(`strand-filter`);
+      if (strandEl) strandEl.value = `all`;
+      const typeEl = document.getElementById(`type-filter`);
+      if (typeEl) typeEl.value = `all`;
+      const bmkEl = document.getElementById(`btn-bookmarks-only`);
+      if (bmkEl) bmkEl.setAttribute(`aria-pressed`, `false`);
+
+      syncControlButtons();
+      renderAll();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Confirm Reset?</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Progress</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Progress</span>`;
+      appState.reviewedIds = [];
+      appState.bookmarkedIds = [];
+      appState.revealedIds = [];
+      renderAll();
+      savePersistedState();
+      announceStatus(`Study progress and bookmarks reset.`);
+    }
+
+    function stripHtml(htmlStr) {
+      const tmp = document.createElement(`div`);
+      tmp.innerHTML = htmlStr;
+      return (tmp.textContent || tmp.innerText || ``).trim();
+    }
+
+    function exportChapterNotes() {
+      const chaptersToExport = appState.viewScope === `all`
+        ? CHAPTERS
+        : CHAPTERS.filter((c) => c.id === appState.activeChapterId);
+
+      const lines = [
+        `GRADE 7 HEALTH, PHYSICAL & CREATIVE ARTS — EXERCISE SOLUTIONS`,
+        `============================================================`,
+        ``
+      ];
+
+      chaptersToExport.forEach((ch) => {
+        lines.push(`UNIT ${ch.id}: ${ch.titleEn} (${ch.titleNe}) [${ch.strandEn}]`);
+        lines.push(`Key Takeaway (EN): ${ch.takeawayEn}`);
+        lines.push(`Key Takeaway (NE): ${ch.takeawayNe}`);
+        lines.push(``);
+        (EXERCISES_BY_CHAPTER[ch.id] || []).forEach((ex) => {
+          lines.push(`Q${ex.num} [${ex.type}]: ${ex.qEn}`);
+          lines.push(`   [नेपाली]: ${ex.qNe}`);
+          lines.push(`Answer (EN): ${stripHtml(ex.aEn)}`);
+          lines.push(`उत्तर (NE): ${stripHtml(ex.aNe)}`);
+          lines.push(`------------------------------------------------------------`);
+        });
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      const filename = appState.viewScope === `all`
+        ? `grade7-hpc-all-13-units.txt`
+        : `grade7-hpc-unit-${appState.activeChapterId}.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      const msgEl = document.getElementById(`export-status-msg`);
+      if (msgEl) msgEl.textContent = `Downloaded ${filename}`;
+    }
+
+    // Sync button states
+    function syncControlButtons() {
+      const langIds = [`both`, `en`, `ne`];
+      langIds.forEach((id) => {
+        const el = document.getElementById(`lang-${id}`);
+        if (el) el.setAttribute(`aria-pressed`, String(appState.languageMode === id));
+      });
+
+      const scopeIds = [`chapter`, `all`];
+      scopeIds.forEach((id) => {
+        const el = document.getElementById(`scope-${id}`);
+        if (el) el.setAttribute(`aria-pressed`, String(appState.viewScope === id));
+      });
+
+      const pBtn = document.getElementById(`btn-practice-mode`);
+      const pLbl = document.getElementById(`practice-mode-label`);
+      if (pBtn && pLbl) {
+        pBtn.setAttribute(`aria-pressed`, String(appState.practiceMode));
+        pLbl.textContent = appState.practiceMode ? `Practice Mode: On` : `Practice Mode: Off`;
+      }
+    }
+
+    // Render top summary metrics
+    function renderMetrics() {
+      const reviewedCount = appState.reviewedIds.length;
+      const pct = Math.round((reviewedCount / TOTAL_EXERCISES) * 100);
+      const bmkCount = appState.bookmarkedIds.length;
+
+      const revEl = document.getElementById(`metric-reviewed`);
+      if (revEl) revEl.textContent = `${reviewedCount} / ${TOTAL_EXERCISES} Reviewed`;
+
+      const barEl = document.getElementById(`progress-fill-bar`);
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const capEl = document.getElementById(`metric-progress-caption`);
+      if (capEl) {
+        if (reviewedCount === 0) {
+          capEl.textContent = `Start reviewing any chapter below`;
+        } else if (pct >= 70) {
+          capEl.textContent = `${pct}% complete — Inside mastery target range`;
+        } else {
+          capEl.textContent = `${pct}% complete — Keep going toward 70%+`;
+        }
+      }
+
+      const bmkEl = document.getElementById(`metric-bookmarks`);
+      if (bmkEl) bmkEl.textContent = `${bmkCount} Saved`;
+
+      const bmkCap = document.getElementById(`metric-bookmark-caption`);
+      if (bmkCap) {
+        bmkCap.textContent = bmkCount > 0
+          ? `Use "Saved Only" filter to revise`
+          : `Bookmark tough questions to revisit`;
+      }
+
+      const railPill = document.getElementById(`rail-total-pill`);
+      if (railPill) {
+        railPill.textContent = `${reviewedCount}/${TOTAL_EXERCISES}`;
+        railPill.classList.toggle(`is-done`, reviewedCount === TOTAL_EXERCISES);
+      }
+    }
+
+    // Render Desktop Sidebar Chapter Rail
+    function renderRail() {
+      const container = document.getElementById(`chapter-rail-content`);
+      if (!container) return;
+
+      const strands = [
+        { key: `health`, label: `Health Education (Units 1–5)` },
+        { key: `physical`, label: `Physical Ed & Yoga (Units 6–9)` },
+        { key: `arts`, label: `Creative Arts (Units 10–13)` }
+      ];
+
+      let html = ``;
+      strands.forEach((st) => {
+        if (appState.strandFilter !== `all` && appState.strandFilter !== st.key) return;
+        const chs = CHAPTERS.filter((c) => c.strand === st.key);
+        html += `<div class="strand-group-label">${st.label}</div>`;
+        html += `<ul class="chapter-nav-list">`;
+        chs.forEach((ch) => {
+          const doneCount = (EXERCISES_BY_CHAPTER[ch.id] || []).filter((ex) => appState.reviewedIds.includes(ex.id)).length;
+          const isDone = doneCount === (EXERCISES_BY_CHAPTER[ch.id] || []).length;
+          const isCurrent = appState.viewScope === `chapter` && appState.activeChapterId === ch.id;
+          html += `
+            <li>
+              <button
+                type="button"
+                class="chapter-nav-btn"
+                aria-current="${isCurrent ? `true` : `false`}"
+                onclick="selectChapter(${ch.id})"
+              >
+                <span class="ch-num-badge">${ch.id}</span>
+                <span class="ch-nav-titles">
+                  <span class="ch-nav-en">${ch.titleEn}</span>
+                  <span class="ch-nav-ne" lang="ne">${ch.titleNe}</span>
+                </span>
+                <span class="ch-progress-pill ${isDone ? `is-done` : ``}">${doneCount}/${(EXERCISES_BY_CHAPTER[ch.id] || []).length}</span>
+              </button>
+            </li>
+          `;
+        });
+        html += `</ul>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // Render Mobile Chapter Select Dropdown
+    function renderMobileSelect() {
+      const sel = document.getElementById(`mobile-chapter-select`);
+      if (!sel) return;
+      const list = appState.strandFilter === `all`
+        ? CHAPTERS
+        : CHAPTERS.filter((c) => c.strand === appState.strandFilter);
+
+      sel.innerHTML = list.map((ch) => {
+        const doneCount = (EXERCISES_BY_CHAPTER[ch.id] || []).filter((ex) => appState.reviewedIds.includes(ex.id)).length;
+        return `<option value="${ch.id}" ${ch.id === appState.activeChapterId ? `selected` : ``}>Unit ${ch.id}: ${ch.titleEn} (${ch.titleNe}) — ${doneCount}/${(EXERCISES_BY_CHAPTER[ch.id] || []).length}</option>`;
+      }).join(``);
+    }
+
+    // Check if an exercise matches current filters
+    function exerciseMatchesFilters(ch, ex) {
+      if (appState.strandFilter !== `all` && ch.strand !== appState.strandFilter) return false;
+      if (appState.typeFilter !== `all` && ex.type !== appState.typeFilter) return false;
+      if (appState.bookmarksOnly && !appState.bookmarkedIds.includes(ex.id)) return false;
+
+      if (appState.searchQuery.length > 0) {
+        const q = appState.searchQuery.toLowerCase();
+        const haystack = `${ch.titleEn} ${ch.titleNe} ${ex.qEn} ${ex.qNe} ${stripHtml(ex.aEn)} ${stripHtml(ex.aNe)}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    }
+
+    // Render Single Exercise Card
+
+    function formatQuestionText(question, language) {
+      const isFillIn = /fill in the blanks|खाली ठाउँ भर्नुहोस्/i.test(question);
+      if (!isFillIn) return question;
+
+      const firstPart = question.match(/^.*?(?=\s*\([a-zक-ह]\)\s*)/i);
+      const items = [...question.matchAll(/\(([a-zक-ह])\)\s*([\s\S]*?)(?=\s*\([a-zक-ह]\)\s*|$)/gi)];
+      if (items.length < 2) return question;
+
+      const intro = firstPart ? firstPart[0].trim() : (language === "ne" ? "खाली ठाउँ भर्नुहोस्:" : "Fill in the blanks:");
+      return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list" type="a">${items.map((item) => `<li><span class="fill-blank-label">(${item[1]})</span> ${item[2].trim()}</li>`).join("")}</ol>`;
+    }
+
+    function renderExerciseCard(ch, ex) {
+      const isReviewed = appState.reviewedIds.includes(ex.id);
+      const isBookmarked = appState.bookmarkedIds.includes(ex.id);
+      const isAnswerVisible = !appState.practiceMode || appState.revealedIds.includes(ex.id);
+
+      const showEn = appState.languageMode === `both` || appState.languageMode === `en`;
+      const showNe = appState.languageMode === `both` || appState.languageMode === `ne`;
+      const splitClass = appState.languageMode === `both` ? `is-split` : ``;
+
+      const prefix = appState.viewScope === `all` ? `Unit ${ch.id} · ` : ``;
+
+      return `
+        <div class="exercise-card-wrap">
+          <article class="exercise-card ${isReviewed ? `is-reviewed` : ``}" id="ex-${ex.id}">
+            <div class="exercise-header">
+              <div class="exercise-meta">
+                <span class="q-number">${prefix}Question ${ex.num}</span>
+                <span class="chip" data-status="info">${ex.type} · <span class="ne-text" lang="ne">${ex.typeNe}</span></span>
+                ${isReviewed ? `<span class="chip">Reviewed</span>` : ``}
+              </div>
+              <div class="exercise-actions">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  aria-pressed="${isBookmarked ? `true` : `false`}"
+                  onclick="toggleBookmark('${ex.id}')"
+                >
+                  <i data-lucide="bookmark" aria-hidden="true"></i>
+                  <span>${isBookmarked ? `Saved` : `Bookmark`}</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm"
+                  aria-pressed="${isReviewed ? `true` : `false`}"
+                  onclick="toggleReviewed('${ex.id}')"
+                >
+                  <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                  <span>${isReviewed ? `Reviewed` : `Mark Reviewed`}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="bilingual-grid ${splitClass}">
+              ${showEn ? `
+                <div>
+                  <span class="lang-badge">Question · English</span>
+                  <p class="question-text">${formatQuestionText(ex.qEn, `en`)}</p>
+                </div>
+              ` : ``}
+              ${showNe ? `
+                <div class="${appState.languageMode === `both` ? `lang-col-ne` : ``}">
+                  <span class="lang-badge">प्रश्न · नेपाली</span>
+                  <p class="question-text ne-text" lang="ne">${formatQuestionText(ex.qNe, `ne`)}</p>
+                </div>
+              ` : ``}
+            </div>
+
+            <!-- Model Solution Box -->
+            <div class="solution-box">
+              <div class="solution-bar">
+                <span class="solution-label">Model Solution · नमुना उत्तर</span>
+                ${appState.practiceMode ? `
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    aria-expanded="${isAnswerVisible ? `true` : `false`}"
+                    onclick="toggleRevealAnswer('${ex.id}')"
+                  >
+                    <i data-lucide="${isAnswerVisible ? `eye-off` : `eye`}" aria-hidden="true"></i>
+                    <span>${isAnswerVisible ? `Hide Answer` : `Show Answer`}</span>
+                  </button>
+                ` : ``}
+              </div>
+
+              ${isAnswerVisible ? `
+                <div class="bilingual-grid ${splitClass}">
+                  ${showEn ? `
+                    <div class="answer-content">${ex.aEn}</div>
+                  ` : ``}
+                  ${showNe ? `
+                    <div class="answer-content ne-text ${appState.languageMode === `both` ? `lang-col-ne` : ``}" lang="ne">${ex.aNe}</div>
+                  ` : ``}
+                </div>
+              ` : `
+                <div class="answer-hidden-notice">
+                  <span>Practice Mode is active. Try answering in your notebook first, then click <strong>Show Answer</strong> to verify.</span>
+                </div>
+              `}
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    // Render Main Study Container
+    function renderStudyArea() {
+      const container = document.getElementById(`study-container`);
+      if (!container) return;
+
+      const targetChapters = appState.viewScope === `all`
+        ? CHAPTERS
+        : CHAPTERS.filter((c) => c.id === appState.activeChapterId);
+
+      let totalMatches = 0;
+      let html = ``;
+
+      targetChapters.forEach((ch) => {
+        const matchingExercises = (EXERCISES_BY_CHAPTER[ch.id] || []).filter((ex) => exerciseMatchesFilters(ch, ex));
+        if (matchingExercises.length === 0) return;
+
+        totalMatches += matchingExercises.length;
+        const doneCount = (EXERCISES_BY_CHAPTER[ch.id] || []).filter((ex) => appState.reviewedIds.includes(ex.id)).length;
+        const allDone = doneCount === (EXERCISES_BY_CHAPTER[ch.id] || []).length;
+        const showEn = appState.languageMode === `both` || appState.languageMode === `en`;
+        const showNe = appState.languageMode === `both` || appState.languageMode === `ne`;
+
+        html += `
+          <section class="chapter-section" aria-labelledby="ch-title-${ch.id}">
+            <div class="chapter-banner">
+              <div class="chapter-banner-top">
+                <div>
+                  <div class="chip-row">
+                    <span class="chip" data-status="info">Unit ${ch.id} of 13</span>
+                    <span class="chip" data-status="neutral">${ch.strandEn} · <span class="ne-text" lang="ne">${ch.strandNe}</span></span>
+                    <span class="chip">${doneCount}/${(EXERCISES_BY_CHAPTER[ch.id] || []).length} Reviewed</span>
+                  </div>
+                  <h2 class="chapter-title" id="ch-title-${ch.id}">${ch.titleEn}</h2>
+                  <p class="chapter-title-ne" lang="ne">${ch.titleNe}</p>
+                </div>
+
+                <div>
+                  <button
+                    type="button"
+                    class="btn ${allDone ? `btn-ghost` : `btn-secondary`}"
+                    aria-pressed="${allDone ? `true` : `false`}"
+                    onclick="markChapterReviewed(${ch.id})"
+                  >
+                    <i data-lucide="check-check" aria-hidden="true"></i>
+                    <span>${allDone ? `Unit Completed` : `Mark Unit Reviewed`}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="chapter-takeaway">
+                <span class="takeaway-heading">Chapter Core Takeaway · मुख्य सारांश</span>
+                ${showEn ? `<p class="takeaway-body">${ch.takeawayEn}</p>` : ``}
+                ${showNe ? `<p class="takeaway-body ne-text" lang="ne">${ch.takeawayNe}</p>` : ``}
+              </div>
+            </div>
+
+            <div class="exercises-list">
+              ${matchingExercises.map((ex) => renderExerciseCard(ch, ex)).join(``)}
+            </div>
+          </section>
+        `;
+      });
+
+      if (totalMatches === 0) {
+        html = `
+          <div class="empty-state">
+            <h3>No exercises match your current filters</h3>
+            <p>
+              ${appState.bookmarksOnly && appState.bookmarkedIds.length === 0
+                ? `You have not saved any bookmarks yet. Click the Bookmark button on any question to save it for quick review.`
+                : `Try clearing your search keyword or resetting the Strand and Exercise Type filters to view all 13 chapters.`}
+            </p>
+            <button type="button" class="btn btn-primary" onclick="clearAllFilters()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Show All Chapters</span>
+            </button>
+          </div>
+        `;
+      } else if (appState.viewScope === `chapter`) {
+        const prevCh = CHAPTERS.find((c) => c.id === appState.activeChapterId - 1);
+        const nextCh = CHAPTERS.find((c) => c.id === appState.activeChapterId + 1);
+        html += `
+          <nav class="chapter-pager" aria-label="Chapter Pagination">
+            <div>
+              ${prevCh ? `
+                <button type="button" class="btn btn-secondary" onclick="selectChapter(${prevCh.id})">
+                  <i data-lucide="arrow-left" aria-hidden="true"></i>
+                  <span>Unit ${prevCh.id}: ${prevCh.titleEn}</span>
+                </button>
+              ` : `<span class="metric-caption">First chapter of the syllabus</span>`}
+            </div>
+            <div>
+              ${nextCh ? `
+                <button type="button" class="btn btn-primary" onclick="selectChapter(${nextCh.id})">
+                  <span>Next — Unit ${nextCh.id}: ${nextCh.titleEn}</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              ` : `<span class="metric-caption is-ok">Completed all 13 chapters!</span>`}
+            </div>
+          </nav>
+        `;
+      }
+
+      container.innerHTML = html;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderAll() {
+      syncControlButtons();
+      renderMetrics();
+      renderRail();
+      renderMobileSelect();
+      renderStudyArea();
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      renderAll();
+      if (window.lucide) window.lucide.createIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
