@@ -1,6 +1,19 @@
 /* Application behaviour. Chapter metadata and exercise data are loaded separately. */
-const CHAPTERS = window.CHAPTERS;
-const EXERCISES_BY_CHAPTER = window.EXERCISES_BY_CHAPTER;
+/* Check dependencies early, but keep handlers in the global scope for inline controls. */
+const DATA_READY = Array.isArray(window.CHAPTERS) && window.CHAPTERS.length > 0 && !!window.EXERCISES_BY_CHAPTER;
+if (!DATA_READY) {
+  document.addEventListener("DOMContentLoaded", () => {
+    const target = document.getElementById("study-container");
+    if (target) target.innerHTML = `
+      <section class="load-error" role="alert">
+        <strong>Study content could not be loaded.</strong>
+        <p>Please refresh the page. If the problem continues, the chapter data files may not have been published correctly.</p>
+        <button class="btn btn-primary" type="button" onclick="window.location.reload()">Reload page</button>
+      </section>`;
+  });
+}
+const CHAPTERS = window.CHAPTERS || [];
+const EXERCISES_BY_CHAPTER = window.EXERCISES_BY_CHAPTER || {};
 const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER[ch.id] || []).length, 0);
 
     // Persistence helpers via notebookAppApi
@@ -658,6 +671,7 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     }
 
     async function initApp() {
+      if (!DATA_READY) return;
       await loadPersistedState();
       renderAll();
       if (window.lucide) window.lucide.createIcons();
@@ -667,6 +681,3 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
-  </script>
-</body>
-</html>
