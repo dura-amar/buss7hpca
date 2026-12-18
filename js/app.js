@@ -434,6 +434,22 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     }
 
     // Render Single Exercise Card
+
+    .fill-blank-instruction { display: block; margin-bottom: .55rem; }
+    .fill-blank-list { margin: .25rem 0 0; padding-left: 1.65rem; display: grid; gap: .45rem; }
+    .fill-blank-list li { padding-left: .2rem; line-height: 1.65; }
+    function formatQuestionText(question, language) {
+      const isFillIn = /fill in the blanks|खाली ठाउँ भर्नुहोस्/i.test(question);
+      if (!isFillIn) return question;
+
+      const firstPart = question.match(/^.*?(?=\s*\([a-zक-ह]\)\s*)/i);
+      const items = [...question.matchAll(/\(([a-zक-ह])\)\s*([\s\S]*?)(?=\s*\([a-zक-ह]\)\s*|$)/gi)];
+      if (items.length < 2) return question;
+
+      const intro = firstPart ? firstPart[0].trim() : (language === "ne" ? "खाली ठाउँ भर्नुहोस्:" : "Fill in the blanks:");
+      return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list" type="${language === "ne" ? "क" : "a"}">${items.map((item) => `<li>${item[2].trim()}</li>`).join("")}</ol>`;
+    }
+
     function renderExerciseCard(ch, ex) {
       const isReviewed = appState.reviewedIds.includes(ex.id);
       const isBookmarked = appState.bookmarkedIds.includes(ex.id);
@@ -481,13 +497,13 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
               ${showEn ? `
                 <div>
                   <span class="lang-badge">Question · English</span>
-                  <p class="question-text">${ex.qEn}</p>
+                  <p class="question-text">${formatQuestionText(ex.qEn, `en`)}</p>
                 </div>
               ` : ``}
               ${showNe ? `
                 <div class="${appState.languageMode === `both` ? `lang-col-ne` : ``}">
                   <span class="lang-badge">प्रश्न · नेपाली</span>
-                  <p class="question-text ne-text" lang="ne">${ex.qNe}</p>
+                  <p class="question-text ne-text" lang="ne">${formatQuestionText(ex.qNe, `ne`)}</p>
                 </div>
               ` : ``}
             </div>
