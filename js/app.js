@@ -435,9 +435,6 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
 
     // Render Single Exercise Card
 
-    .fill-blank-instruction { display: block; margin-bottom: .55rem; }
-    .fill-blank-list { margin: .25rem 0 0; padding-left: 1.65rem; display: grid; gap: .45rem; }
-    .fill-blank-list li { padding-left: .2rem; line-height: 1.65; }\n    .fill-blank-label { font-weight: 650; margin-right: .2rem; }
     function formatQuestionText(question, language) {
       const isFillIn = /fill in the blanks|खाली ठाउँ भर्नुहोस्/i.test(question);
       if (!isFillIn) return question;
