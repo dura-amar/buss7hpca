@@ -992,7 +992,50 @@
         scroll-behavior: auto !important;
       }
     }
-      .fill-blank-instruction { display: block; margin-bottom: .55rem; }
+  
+    /* Refreshed visual layer */
+    body { background: #edf4f5; }
+    .page { background: linear-gradient(180deg, #e6f2f3 0, #edf4f5 340px); }
+    .page-grid { gap: clamp(1rem, 2vw, 1.6rem); }
+    .site-header, .controls-panel, .chapter-rail, .study-main, .site-footer {
+      box-shadow: 0 8px 28px rgb(22 55 63 / 0.055);
+    }
+    .site-header {
+      border-radius: 1.15rem;
+      border-top: 4px solid var(--primary);
+    }
+    .chapter-banner {
+      border-radius: 1.15rem;
+      background: linear-gradient(135deg, #0f6671, #15909a);
+      color: #fff;
+      box-shadow: 0 12px 28px rgb(15 124 138 / 0.18);
+    }
+    .chapter-banner :is(h1,h2,p,.eyebrow,.chapter-meta) { color: inherit; }
+    .chapter-rail, .study-main {
+      border-radius: 1rem;
+      border: 1px solid #d4e3e5;
+    }
+    .chapter-rail { background: #f9fcfc; }
+    .exercise-card {
+      border-radius: 1rem;
+      border-left-width: 5px;
+      box-shadow: 0 2px 8px rgb(27 43 51 / .035);
+    }
+    .exercise-card:hover { transform: translateY(-1px); }
+    .btn { border-radius: .7rem; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .solution-box { background: #f3f8f8; border-radius: .8rem; }
+    .load-error {
+      padding: 1.5rem; border: 1px solid #e5b8b5; border-left: 5px solid var(--error);
+      border-radius: 1rem; background: #fff8f7; color: var(--on-surface);
+    }
+    .load-error p { margin: .5rem 0 1rem; }
+    @media (max-width: 640px) {
+      .site-header, .chapter-banner { border-radius: .85rem; }
+      .exercise-card { box-shadow: 0 2px 8px rgb(27 43 51 / .04); }
+    }
+
+    .fill-blank-instruction { display: block; margin-bottom: .55rem; }
     .fill-blank-list { margin: .25rem 0 0; padding-left: 1.65rem; display: grid; gap: .45rem; }
     .fill-blank-list li { padding-left: .2rem; line-height: 1.65; }
     .fill-blank-label { font-weight: 650; margin-right: .2rem; }
@@ -1155,7 +1198,7 @@
         <!-- Main Study Area -->
         <main id="main-content" class="study-main" tabindex="-1">
           <div id="live-status" class="sr-only" aria-live="polite"></div>
-          <div id="study-container"></div>
+          <div id="study-container"><div class="loading-state" role="status">Loading chapter exercises…</div></div>
         </main>
 
       </div>
