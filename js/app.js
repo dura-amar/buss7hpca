@@ -1,4 +1,16 @@
 /* Application behaviour. Chapter metadata and exercise data are loaded separately. */
+/* Fail visibly instead of leaving the static page shell when a data file is missing. */
+if (!Array.isArray(window.CHAPTERS) || !window.CHAPTERS.length || !window.EXERCISES_BY_CHAPTER) {
+  document.addEventListener("DOMContentLoaded", () => {
+    const target = document.getElementById("study-container");
+    if (target) target.innerHTML = `
+      <section class="load-error" role="alert">
+        <strong>Study content could not be loaded.</strong>
+        <p>Please refresh the page. If the problem continues, the chapter data files may not have been published correctly.</p>
+        <button class="btn btn-primary" type="button" onclick="window.location.reload()">Reload page</button>
+      </section>`;
+  });
+} else {
 const CHAPTERS = window.CHAPTERS;
 const EXERCISES_BY_CHAPTER = window.EXERCISES_BY_CHAPTER;
 const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER[ch.id] || []).length, 0);
@@ -667,6 +679,4 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
-  </script>
-</body>
-</html>
+}
