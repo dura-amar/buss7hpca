@@ -485,7 +485,20 @@
       grid-template-columns: 300px minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: start;
+      transition: grid-template-columns var(--dur-short) var(--ease-out);
     }
+    .workspace-grid.is-sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .workspace-grid.is-sidebar-collapsed .chapter-rail { display: none; }
+    .sidebar-toggle-row { display: flex; justify-content: flex-end; margin-bottom: calc(-1 * var(--space-sm)); }
+    .sidebar-toggle {
+      min-height: 40px; display: inline-flex; align-items: center; gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md); border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded); background: var(--background); color: var(--on-surface);
+      font-family: var(--font-label); font-weight: 600; cursor: pointer;
+      box-shadow: 0 2px 8px rgb(27 43 51 / 0.06);
+    }
+    .sidebar-toggle:hover { background: var(--surface-container); border-color: var(--primary); }
+    .sidebar-toggle svg { width: 18px; height: 18px; }
 
     /* Chapter Sidebar Rail */
     .chapter-rail {
@@ -1183,11 +1196,20 @@
         </div>
       </div>
 
+      <!-- Chapter sidebar visibility control -->
+      <div class="sidebar-toggle-row">
+        <button type="button" id="sidebar-toggle" class="sidebar-toggle"
+          aria-controls="chapter-rail" aria-expanded="true" onclick="toggleChapterSidebar()">
+          <i data-lucide="panel-left-close" aria-hidden="true"></i>
+          <span>Hide chapter sidebar</span>
+        </button>
+      </div>
+
       <!-- Workspace Grid -->
-      <div class="workspace-grid">
+      <div class="workspace-grid" id="workspace-grid">
 
         <!-- Sticky Chapter Navigation Rail -->
-        <aside class="chapter-rail" aria-label="Chapter Directory">
+        <aside class="chapter-rail" id="chapter-rail" aria-label="Chapter Directory">
           <h2 class="rail-heading">
             <span>All 13 Chapters</span>
             <span class="ch-progress-pill" id="rail-total-pill">0/78</span>
