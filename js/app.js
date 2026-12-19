@@ -373,6 +373,32 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
       }
     }
 
+    function toggleChapterSidebar() {
+      const workspace = document.getElementById(`workspace-grid`);
+      const button = document.getElementById(`sidebar-toggle`);
+      if (!workspace || !button) return;
+      const isCollapsed = workspace.classList.toggle(`is-sidebar-collapsed`);
+      button.setAttribute(`aria-expanded`, String(!isCollapsed));
+      button.innerHTML = isCollapsed
+        ? `<i data-lucide="panel-left-open" aria-hidden="true"></i><span>Show chapter sidebar</span>`
+        : `<i data-lucide="panel-left-close" aria-hidden="true"></i><span>Hide chapter sidebar</span>`;
+      if (window.lucide) window.lucide.createIcons();
+      try { localStorage.setItem(`grade7-hpc-sidebar-collapsed`, String(isCollapsed)); } catch (error) {}
+    }
+
+    function restoreChapterSidebarState() {
+      const workspace = document.getElementById(`workspace-grid`);
+      const button = document.getElementById(`sidebar-toggle`);
+      if (!workspace || !button) return;
+      let isCollapsed = false;
+      try { isCollapsed = localStorage.getItem(`grade7-hpc-sidebar-collapsed`) === `true`; } catch (error) {}
+      workspace.classList.toggle(`is-sidebar-collapsed`, isCollapsed);
+      button.setAttribute(`aria-expanded`, String(!isCollapsed));
+      button.innerHTML = isCollapsed
+        ? `<i data-lucide="panel-left-open" aria-hidden="true"></i><span>Show chapter sidebar</span>`
+        : `<i data-lucide="panel-left-close" aria-hidden="true"></i><span>Hide chapter sidebar</span>`;
+    }
+
     // Render Desktop Sidebar Chapter Rail
     function renderRail() {
       const container = document.getElementById(`chapter-rail-content`);
@@ -673,6 +699,7 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     async function initApp() {
       if (!DATA_READY) return;
       await loadPersistedState();
+      restoreChapterSidebarState();
       renderAll();
       if (window.lucide) window.lucide.createIcons();
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
