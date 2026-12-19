@@ -1378,9 +1378,7 @@
             <span>CLASS 7 · HEALTH, PHYSICAL & CREATIVE ARTS</span>
           </div>
           <h1 class="title" id="page-title" lang="en">Health, Physical &amp; Creative Arts</h1>
-          <p class="lede">
-            13 units · 78 exercises · English and नेपाली
-          </p>
+          <p class="lede" id="dataset-summary">Loading exercise collection…</p>
         </div>
         <div class="header-actions">
           <button type="button" class="btn btn-secondary" id="btn-practice-mode" aria-pressed="false" onclick="togglePracticeMode()">
@@ -1416,19 +1414,19 @@
       <section class="metrics-grid" aria-label="Study Overview">
         <div class="status-card" data-status="info">
           <span class="metric-label">Units</span>
-          <span class="metric-value" id="metric-chapters">13 Chapters</span>
+          <span class="metric-value" id="metric-chapters">—</span>
           <span class="metric-caption">Health · Physical · Creative Arts</span>
         </div>
 
         <div class="status-card" data-status="info">
           <span class="metric-label">Exercises</span>
-          <span class="metric-value" id="metric-total">78 Questions</span>
+          <span class="metric-value" id="metric-total">—</span>
           <span class="metric-caption">Bilingual EN &amp; नेपाली answers</span>
         </div>
 
         <div class="status-card" data-status="ok">
           <span class="metric-label">Reviewed</span>
-          <span class="metric-value" id="metric-reviewed">0 / 125 Reviewed</span>
+          <span class="metric-value" id="metric-reviewed">0 / 0 Reviewed</span>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-range-band" title="Target mastery range (70–100%)"></div>
             <div class="progress-fill" id="progress-fill-bar"></div>
@@ -1538,8 +1536,8 @@
         <!-- Sticky Chapter Navigation Rail -->
         <aside class="chapter-rail" id="chapter-rail" aria-label="Chapter Directory">
           <h2 class="rail-heading">
-            <span>Contents · 13 units</span>
-            <span class="ch-progress-pill" id="rail-total-pill">0/78</span>
+            <span id="rail-chapter-count">Contents</span>
+            <span class="ch-progress-pill" id="rail-total-pill">0/0</span>
           </h2>
           <div id="chapter-rail-content"></div>
         </aside>
