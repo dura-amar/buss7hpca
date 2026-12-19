@@ -1,0 +1,1392 @@
+{
+  "subject": "Grade 7 Health, Physical, and Creative Arts (स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला कक्षा ७)",
+  "publisher": "Government of Nepal, Ministry of Education, Science and Technology, Curriculum Development Centre (CDC)",
+  "total_chapters": 13,
+  "chapters": [
+    {
+      "chapter_number": 1,
+      "chapter_title_en": "Human Body",
+      "chapter_title_np": "मानव शरीर",
+      "exercises": [
+        {
+          "question_number": "1.(i)",
+          "type": "mcq",
+          "question_en": "Which of the nutrients is soluble?",
+          "question_np": "घुलनशील पोषक तत्त्व कुन हो?",
+          "options_en": [
+            "a. Protein",
+            "b. Carbohydrates",
+            "c. Fatty substance",
+            "d. Vitamin"
+          ],
+          "options_np": [
+            "क. प्रोटिन",
+            "ख. कार्बोहाइड्रेट",
+            "ग. चिल्लो पदार्थ",
+            "घ. भिटामिन"
+          ],
+          "answer_en": "d. Vitamin",
+          "answer_np": "घ. भिटामिन"
+        },
+        {
+          "question_number": "1.(ii)",
+          "type": "mcq",
+          "question_en": "How many segments of the left lung are there?",
+          "question_np": "देब्रे फोक्सोमा कतिवटा खण्ड हुन्छन्?",
+          "options_en": [
+            "a. three sections",
+            "b. four sections",
+            "c. two sections",
+            "d. five sections"
+          ],
+          "options_np": [
+            "क. तीन खण्ड",
+            "ख. चार खण्ड",
+            "ग. दुई खण्ड",
+            "घ. पाँच खण्ड"
+          ],
+          "answer_en": "c. two sections",
+          "answer_np": "ग. दुई खण्ड"
+        },
+        {
+          "question_number": "1.(iii)",
+          "type": "mcq",
+          "question_en": "In which organ is the purification of blood done?",
+          "question_np": "रक्त शुद्धीकरण कुन अङ्गमा हुन्छ?",
+          "options_en": [
+            "a. Heart",
+            "b. Lungs",
+            "c. Stomach",
+            "d. Liver"
+          ],
+          "options_np": [
+            "क. मुटु",
+            "ख. फोक्सो",
+            "ग. आमाशय",
+            "घ. कलेजो"
+          ],
+          "answer_en": "b. Lungs",
+          "answer_np": "ख. फोक्सो"
+        },
+        {
+          "question_number": "1.(iv)",
+          "type": "mcq",
+          "question_en": "Deficiency of which blood cell causes anemia?",
+          "question_np": "कुन रक्तकोषको कमीले रक्तअल्पता (एनेमिया) हुन्छ?",
+          "options_en": [
+            "a. Plasma",
+            "b. Platelets",
+            "c. White blood cells",
+            "d. Red blood cells"
+          ],
+          "options_np": [
+            "क. प्लाज्मा",
+            "ख. प्लेटलेट्स",
+            "ग. सेतो रक्तकोष",
+            "घ. रातो रक्तकोष"
+          ],
+          "answer_en": "d. Red blood cells",
+          "answer_np": "घ. रातो रक्तकोष"
+        },
+        {
+          "question_number": "1.(v)",
+          "type": "mcq",
+          "question_en": "What is the smallest unit of the kidney called?",
+          "question_np": "मिर्गौलाको सबैभन्दा सानो एकाइलाई के भनिन्छ?",
+          "options_en": [
+            "a. Nephron",
+            "b. Blood capillary",
+            "c. Urethra",
+            "d. Plasma"
+          ],
+          "options_np": [
+            "क. नेफ्रोन",
+            "ख. रक्त केसीका",
+            "ग. मुत्रनली",
+            "घ. प्लाज्मा"
+          ],
+          "answer_en": "a. Nephron",
+          "answer_np": "क. नेफ्रोन"
+        },
+        {
+          "question_number": "2.i",
+          "type": "true_false",
+          "question_en": "The urinary tract expels unnecessary substances from the body.",
+          "question_np": "मूत्र प्रणालीले शरीरबाट अनावश्यक पदार्थ निष्कासन गर्छ।",
+          "answer_en": "True (✓)",
+          "answer_np": "सही (✓)"
+        },
+        {
+          "question_number": "2.ii",
+          "type": "true_false",
+          "question_en": "During respiration, we take in oxygen from the atmosphere and emit carbon dioxide.",
+          "question_np": "श्वसनका क्रममा हामी वायुमण्डलबाट अक्सिजन लिन्छौँ र कार्बन डाइअक्साइड फाल्छौँ।",
+          "answer_en": "True (✓)",
+          "answer_np": "सही (✓)"
+        },
+        {
+          "question_number": "2.iii",
+          "type": "true_false",
+          "question_en": "Women have the same tube for reproductive function and urination.",
+          "question_np": "महिलामा प्रजनन र मूत्र निष्कासनका लागि एउटै नली हुन्छ।",
+          "answer_en": "False (x)",
+          "answer_np": "गलत (x)"
+        },
+        {
+          "question_number": "2.iv",
+          "type": "true_false",
+          "question_en": "Adults like to urinate after 300 to 400 ml of urine has accumulated in the bladder.",
+          "question_np": "मुत्राशयमा ३०० देखि ४०० मिलिलिटर पिसाब जम्मा भएपछि वयस्कलाई पिसाब फेर्न मन लाग्छ।",
+          "answer_en": "True (✓)",
+          "answer_np": "सही (✓)"
+        },
+        {
+          "question_number": "2.v",
+          "type": "true_false",
+          "question_en": "The veins and arteries are the organs involved in respiration.",
+          "question_np": "शिरा र धमनी श्वसन प्रक्रियामा संलग्न अङ्गहरू हुन्।",
+          "answer_en": "False (x)",
+          "answer_np": "गलत (x)"
+        },
+        {
+          "question_number": "3.i",
+          "type": "qa",
+          "question_en": "Write the names of the organs of the digestive system.",
+          "question_np": "पाचन प्रणालीका अङ्गहरूको नाम लेख्नुहोस्।",
+          "answer_en": "The organs of the digestive system are: Mouth, Pharynx, Esophagus, Stomach, Small Intestine, Large Intestine, Rectum, and Anus.",
+          "answer_np": "पाचन प्रणालीका अङ्गहरू हुन्: मुख, ग्रसनी (Pharynx), ग्रसनाले (Esophagus), आमाशय (Stomach), सानो आन्द्रा (Small Intestine), ठूलो आन्द्रा (Large Intestine), मलाशय (Rectum) र गुद्वार (Anus)।"
+        },
+        {
+          "question_number": "3.ii",
+          "type": "qa",
+          "question_en": "What is the respiratory system? Write down any of its four functions.",
+          "question_np": "श्वसन प्रणाली भनेको के हो? यसका कुनै चार कार्यहरू लेख्नुहोस्।",
+          "answer_en": "Respiratory system is the collective group of organs involved in taking in oxygen from the environment and expelling carbon dioxide from the body. Four functions: 1. Inhaling oxygen from the atmosphere. 2. Expelling carbon dioxide gas produced in body cells. 3. Transferring oxygen into the bloodstream. 4. Assisting in energy generation by oxidising glucose in cells.",
+          "answer_np": "वातावरणीय हावाबाट अक्सिजन ग्रहण गर्ने र शरीरमा उत्पन्न कार्बन डाइअक्साइड निष्कासन गर्ने अङ्गहरूको समूहलाई श्वसन प्रणाली भनिन्छ। चार कार्यहरू: १. वायुमण्डलबाट अक्सिजन ग्रहण गर्ने। २. कोषहरूमा बनेको कार्बन डाइअक्साइड बाहिर फाल्ने। ३. अक्सिजनलाई रक्तसञ्चारमा पठाउने। ४. खानाको अक्सिडेशन गरी ऊर्जा उत्पादनमा मद्दत गर्ने।"
+        },
+        {
+          "question_number": "3.iii",
+          "type": "qa",
+          "question_en": "Briefly introduce with pictures of the organs participating in the respiratory system.",
+          "question_np": "श्वसन प्रणालीमा सहभागी अङ्गहरूको संक्षिप्त परिचय दिनुहोस्।",
+          "answer_en": "Major organs participating in the respiratory system: 1. Nose: Inhales, warms, humidifies, and filters air. 2. Pharynx & Larynx: Passageway for air and contains vocal cords. 3. Trachea: Windpipe that conducts air towards the lungs. 4. Bronchi & Bronchioles: Branches leading air deep into lungs. 5. Lungs & Alveoli: Spongy organs containing tiny air sacs (alveoli) where exchange of O2 and CO2 occurs.",
+          "answer_np": "श्वसन प्रणालीका मुख्य अङ्गहरू: १. नाक: हावा भित्र छिराउने, तताउने र छान्‍ने काम गर्छ। २. ग्रसनी र स्वरयन्त्र: हावाको बाटो र स्वर निकाल्ने अङ्ग। ३. श्वासनली (Trachea): हावालाई फोक्सोसम्म लैजाने नली। ४. ब्रोन्काई: श्वासनलीका दुई शाखाहरू। ५. फोक्सो र वायुथैली (Alveoli): ग्यास साटासाट (अक्सिजन लिने र कार्बन डाइअक्साइड छाड्ने) हुने स्पञ्ज जस्तो अङ्ग।"
+        },
+        {
+          "question_number": "3.iv",
+          "type": "qa",
+          "question_en": "What is the circulatory system? Write the functions of this system.",
+          "question_np": "रक्तसञ्चार प्रणाली भनेको के हो? यसका कार्यहरू लेख्नुहोस्।",
+          "answer_en": "The circulatory system is the continuous transport network comprising the heart, blood vessels (arteries, veins, capillaries), and blood that circulates nutrients, oxygen, and hormones to all living cells. Functions: 1. Carries oxygen, water, nutrients, and hormones to cells. 2. Transports cellular waste products to excretory organs. 3. Clots blood to prevent excessive bleeding from wounds. 4. Provides immunity against disease-causing germs.",
+          "answer_np": "मुटु, रक्तनली (धमनी, शिरा, केसीका) र रगत मिलेर शरीरभरि अक्सिजन, पोषक तत्त्व र हर्मोन सञ्चालन गर्ने प्रणालीलाई रक्तसञ्चार प्रणाली भनिन्छ। कार्यहरू: १. पोषक तत्त्व, अक्सिजन र हर्मोन कोषहरूसम्म पुर्‍याउने। २. विकार पदार्थ निष्कासन अङ्गसम्म पुर्‍याउने। ३. रगत जमाएर अत्यधिक रक्तस्राव रोक्ने। ४. रोगविरुद्ध लड्ने क्षमता (प्रतिरक्षा) प्रदान गर्ने।"
+        },
+        {
+          "question_number": "3.v",
+          "type": "qa",
+          "question_en": "Why is the circulatory system the most important system? Clarify it.",
+          "question_np": "रक्तसञ्चार प्रणाली किन सबैभन्दा महत्त्वपूर्ण प्रणाली हो? स्पष्ट पार्नुहोस्।",
+          "answer_en": "The circulatory system is the most important system because it acts as the primary lifeline connecting and supporting all other organ systems. It delivers essential oxygen and nutrients to every tissue while continuously removing toxic wastes. If blood circulation stops, brain and tissue cells begin to die within minutes.",
+          "answer_np": "रक्तसञ्चार प्रणाली सबैभन्दा महत्त्वपूर्ण छ किनभने यसले शरीरका सम्पूर्ण अङ्ग र कोषहरूलाई जोड्ने र बचाउने कार्य गर्छ। यसले कोषहरूलाई आवश्यक पर्ने अक्सिजन र पोषक तत्त्व निरन्तर पुर्‍याउँछ र विकार पदार्थ बाहिर पठाउन मद्दत गर्छ। रक्तसञ्चार रोकिनेबित्तिकै मस्तिष्क र कोषहरू नष्ट हुन्छन्।"
+        },
+        {
+          "question_number": "3.vi",
+          "type": "qa",
+          "question_en": "Write the functions of the kidneys and draw the diagram of it.",
+          "question_np": "मिर्गौलाको कार्यहरू लेख्नुहोस्।",
+          "answer_en": "Functions of the kidneys: 1. Filters nitrogenous waste products (urea, uric acid) and excess salts from blood to produce urine. 2. Regulates water balance and electrolyte level in the body. 3. Helps maintain blood pressure and fluid balance.",
+          "answer_np": "मिर्गौलाका कार्यहरू: १. रगतबाट युरिया, युरिक एसिड, र अतिरिक्त लवण छानेर पिसाबका रूपमा निष्कासन गर्ने। २. शरीरमा पानी र लवणको सन्तुलन कायम राख्ने। ३. रक्तचाप र शारीरिक तरल पदार्थको सन्तुलन मिलाउने।"
+        },
+        {
+          "question_number": "3.vii",
+          "type": "qa",
+          "question_en": "Write short notes on: a. Blood cells, b. Lungs, c. Small intestine, d. Urinary bladder",
+          "question_np": "संक्षिप्त टिप्पणी लेख्नुहोस्: क. रक्तकोषहरू, ख. फोक्सो, ग. सानो आन्द्रा, घ. मुत्राशय",
+          "answer_en": "a. Blood cells: Include Red Blood Cells (transport oxygen), White Blood Cells (fight infections), and Platelets (aid blood clotting). b. Lungs: Pair of spongy respiratory organs in the chest responsible for gas exchange. c. Small intestine: Longest digestive organ (3-5m) where complete digestion and absorption of nutrients occur. d. Urinary bladder: Muscular sac in the lower abdomen that temporarily stores urine.",
+          "answer_np": "क. रक्तकोषहरू: रातो रक्तकोष (अक्सिजन ओसार्ने), सेतो रक्तकोष (रोगसँग लड्ने), र प्लेटलेट्स (रगत जमाउने)। ख. फोक्सो: छातीमा रहने श्वासप्रश्वास र अक्सिजन साटासाट गर्ने स्पञ्ज जस्तो अङ्ग। ग. सानो आन्द्रा: पाचन प्रणालीको सबैभन्दा लामो अङ्ग जहाँ पोषक तत्त्वको अन्तिम पाचन र शोषण हुन्छ। घ. मुत्राशय: पिसाब अस्थायी रूपमा जम्मा भई बस्ने सानो थैली।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title_en": "Community Health and Mental Health",
+      "chapter_title_np": "सामुदायिक स्वास्थ्य र मानसिक स्वास्थ्य",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "match",
+          "question_en": "Match the following:",
+          "question_np": "जोडा मिलाउनुहोस्:",
+          "pairs": [
+            {
+              "left_en": "a. BCG",
+              "right_en": "vi. Tuberculosis",
+              "left_np": "क. बिसीजी",
+              "right_np": "६. क्षयरोग"
+            },
+            {
+              "left_en": "b. Herbs",
+              "right_en": "i. Ayurveda",
+              "left_np": "ख. जडीबुटी",
+              "right_np": "१. आयुर्वेद"
+            },
+            {
+              "left_en": "c. Health worker",
+              "right_en": "ii. Health service",
+              "left_np": "ग. स्वास्थ्यकर्मी",
+              "right_np": "२. स्वास्थ्य सेवा"
+            },
+            {
+              "left_en": "d. DPT",
+              "right_en": "v. Diphtheria",
+              "left_np": "घ. डिपीटी",
+              "right_np": "५. डिप्थेरिया"
+            },
+            {
+              "left_en": "e. Drugs",
+              "right_en": "iv. Bad company",
+              "left_np": "ङ. लागुपदार्थ",
+              "right_np": "४. खराब सङ्गत"
+            }
+          ]
+        },
+        {
+          "question_number": "2.a",
+          "type": "fill_blanks",
+          "question_en": "A baby from birth to ........ day is called a newborn baby.",
+          "question_np": "जन्मदेखि ........ दिनसम्मको शिशुलाई नवजात शिशु भनिन्छ।",
+          "answer_en": "28",
+          "answer_np": "२८"
+        },
+        {
+          "question_number": "2.b",
+          "type": "fill_blanks",
+          "question_en": "The human body is vaccinated to develop the ability to fight ........",
+          "question_np": "रोगहरूसँग लड्ने क्षमता विकास गर्न मानव शरीरमा ........ लगाइन्छ।",
+          "answer_en": "diseases / infections",
+          "answer_np": "खोप"
+        },
+        {
+          "question_number": "2.c",
+          "type": "fill_blanks",
+          "question_en": "Health volunteers have been making a significant contribution in providing basic health care services at ........ level.",
+          "question_np": "महिला स्वास्थ्य स्वयंसेविकाहरूले ........ स्तरमा आधारभूत स्वास्थ्य सेवा प्रदान गर्न ठूलो योगदान दिएका छन्।",
+          "answer_en": "ward / community",
+          "answer_np": "वडा / समुदाय"
+        },
+        {
+          "question_number": "2.d",
+          "type": "fill_blanks",
+          "question_en": "Ayurveda, Homeopathy ........ etc. are important alternative health systems.",
+          "question_np": "आयुर्वेद, होमियोप्याथी ........ आदि महत्त्वपूर्ण वैकल्पिक स्वास्थ्य प्रणालीहरू हुन्।",
+          "answer_en": "Unani, Naturopathy",
+          "answer_np": "युनानी, प्राकृतिक चिकित्सा"
+        },
+        {
+          "question_number": "2.e",
+          "type": "fill_blanks",
+          "question_en": "Dressing and injecting works are done by ........",
+          "question_np": "घाउचोटको ड्रेसिङ र सुइ लगाउने कार्य ........ द्वारा गरिन्छ।",
+          "answer_en": "Auxiliary Health Worker / Nurse",
+          "answer_np": "अहेव (स्वास्थ्य सहायक) वा नर्स"
+        },
+        {
+          "question_number": "2.f",
+          "type": "fill_blanks",
+          "question_en": "To prevent anemia, pregnant women are given ........",
+          "question_np": "रक्तअल्पता रोक्न गर्भवती महिलालाई ........ दिइन्छ।",
+          "answer_en": "Iron tablets",
+          "answer_np": "फलामको चक्की (आयरन चक्की)"
+        },
+        {
+          "question_number": "2.g",
+          "type": "fill_blanks",
+          "question_en": "Participating in creative activities can prevent the addiction of ........",
+          "question_np": "सिर्जनात्मक क्रियाकलापमा सहभागी हुनाले ........ को दुर्व्यसनबाट बच्न सकिन्छ।",
+          "answer_en": "drugs",
+          "answer_np": "लागुपदार्थ"
+        },
+        {
+          "question_number": "3.a",
+          "type": "qa",
+          "question_en": "Write the definition of community health.",
+          "question_np": "सामुदायिक स्वास्थ्यको परिभाषा लेख्नुहोस्।",
+          "answer_en": "Community health refers to the collective state of physical, mental, and social well-being of people living together in a specific community, along with the health services provided to maintain clean environment and control diseases.",
+          "answer_np": "निश्चित भूगोल वा समुदायमा बसोबास गर्ने मानिसहरूको शारीरिक, मानसिक र सामाजिक स्वास्थ्यको अवस्था तथा उनीहरूलाई प्रदान गरिने सामूहिक स्वास्थ्य सेवालाई सामुदायिक स्वास्थ्य भनिन्छ।"
+        },
+        {
+          "question_number": "3.b",
+          "type": "qa",
+          "question_en": "Mention the factors that affect community health.",
+          "question_np": "सामुदायिक स्वास्थ्यलाई असर पार्ने तत्त्वहरू उल्लेख गर्नुहोस्।",
+          "answer_en": "Factors affecting community health: 1. Physical factors (sanitation, climate, geography). 2. Social and cultural factors (traditions, customs, rituals). 3. Economic conditions. 4. Health facilities and services availability.",
+          "answer_np": "सामुदायिक स्वास्थ्यलाई असर पार्ने तत्त्वहरू: १. भौतिक तत्त्व (सरसफाइ, जलवायु, वातावरण)। २. सामाजिक तथा सांस्कृतिक तत्त्व (रितिरिवाज, धर्म, परम्परा)। ३. आर्थिक अवस्था। ४. स्वास्थ्य संस्था र सेवाको उपलब्धता।"
+        },
+        {
+          "question_number": "3.c",
+          "type": "qa",
+          "question_en": "What services are covered by maternal and child health services?",
+          "question_np": "आमा तथा शिशु स्वास्थ्य सेवाअन्तर्गत के कस्ता सेवाहरू पर्दछन्?",
+          "answer_en": "Maternal and child health services cover antenatal checkups (ANC), safe delivery assistance, postnatal care (PNC), newborn care, routine childhood immunization, nutritional advice, and family planning counseling.",
+          "answer_np": "आमा तथा शिशु स्वास्थ्य सेवाअन्तर्गत गर्भवती अवस्थाको जाँच, सुरक्षित प्रसूति सेवा, सुत्केरी स्याहार, नवजात शिशुको हेरचाह, नियमित खोप सेवा, पोषण परामर्श र परिवार नियोजन सेवाहरू पर्दछन्।"
+        },
+        {
+          "question_number": "3.d",
+          "type": "qa",
+          "question_en": "Write down five things to consider for newborn care.",
+          "question_np": "नवजात शिशुको स्याहारका लागि ध्यान दिनुपर्ने पाँच कुराहरू लेख्नुहोस्।",
+          "answer_en": "1. Keep the newborn warm. 2. Feed colostrum (first milk) within 1 hour of birth. 3. Maintain hygiene and proper umbilical cord care. 4. Ensure timely newborn vaccinations. 5. Monitor for danger signs such as fever or poor feeding.",
+          "answer_np": "१. शिशुलाई सधैँ न्यानो राख्ने। २. जन्मिएको १ घण्टाभित्रै आमाको बिगौती दूध खुवाउने। ३. नाइटो र शरीरको सरसफाइमा ध्यान दिने। ४. समयमै आवश्यक खोपहरू लगाउने। ५. कडा ज्वरो वा दूध नचुस्ने जस्ता खतराका लक्षणको निगरानी गर्ने।"
+        },
+        {
+          "question_number": "3.e",
+          "type": "qa",
+          "question_en": "What are the five benefits of immunization? Present them.",
+          "question_np": "खोपका पाँच फाइदाहरू के के हुन्? प्रस्तुत गर्नुहोस्।",
+          "answer_en": "1. Protects children from fatal communicable diseases (TB, Polio, Measles). 2. Reduces child mortality rates significantly. 3. Builds community herd immunity. 4. Prevents long-term physical disabilities. 5. Saves medical care expenses for families.",
+          "answer_np": "१. बालबालिकालाई क्षयरोग, पोलियो, दादुरा जस्ता घातक सरुवा रोगबाट बचाउँछ। २. बाल मृत्युदर घटाउँछ। ३. समुदायमा रोगप्रतिरोधी क्षमता विकास गर्छ। ४. अपाङ्गता हुनबाट जोगाउँछ। ५. औषधोपचारमा हुने खर्च बचत गराउँछ।"
+        },
+        {
+          "question_number": "3.f",
+          "type": "qa",
+          "question_en": "Mention the major health services provided by the Auxiliary health worker.",
+          "question_np": "अहेव (Auxiliary Health Worker) ले प्रदान गर्ने प्रमुख स्वास्थ्य सेवाहरू उल्लेख गर्नुहोस्।",
+          "answer_en": "Major services provided by AHW: 1. First aid and primary treatment of common illnesses. 2. Distribution of essential medicines. 3. Conducting immunization clinics and health education. 4. Referral of emergency or severe cases to higher hospitals.",
+          "answer_np": "अहेवले प्रदान गर्ने सेवाहरू: १. सामान्य बिरामी र चोटपटकको प्राथमिक उपचार। २. आधारभूत औषधि वितरण। ३. नियमित खोप सञ्चालन र स्वास्थ्य शिक्षा प्रदान। ४. जटिल बिरामीलाई उपल्लो स्वास्थ्य संस्थामा प्रेषण (रेफर) गर्ने।"
+        },
+        {
+          "question_number": "3.g",
+          "type": "qa",
+          "question_en": "Why is there a need for an alternative and complementary health care system in Nepal? Justify.",
+          "question_np": "नेपालमा वैकल्पिक तथा पूरक स्वास्थ्य सेवा प्रणालीको किन आवश्यकता छ? औचित्य पुष्टि गर्नुहोस्।",
+          "answer_en": "Alternative healthcare systems (Ayurveda, Naturopathy, Homeopathy) are needed in Nepal because they utilize locally available medicinal herbs, have minimal side effects, are cost-effective, culturally acceptable, and provide accessible healing in remote rural areas where modern medical facilities are scarce.",
+          "answer_np": "नेपालमा वैकल्पिक स्वास्थ्य प्रणाली (जस्तै आयुर्वेद, प्राकृतिक चिकित्सा) को आवश्यकता छ किनभने यी स्थानीय जडीबुटीमा आधारित छन्, कम खर्चिला छन्, साइड इफेक्ट कम हुन्छ र दुर्गम क्षेत्रमा सजिलै उपलब्ध गराउन सकिन्छ।"
+        },
+        {
+          "question_number": "3.h",
+          "type": "qa",
+          "question_en": "Only a mentally healthy person can maintain healthy social relationships, how? Present your views.",
+          "question_np": "मानसिक रूपमा स्वस्थ व्यक्तिले मात्र स्वस्थ सामाजिक सम्बन्ध कायम राख्न सक्छ, कसरी? आफ्नो विचार प्रस्तुत गर्नुहोस्।",
+          "answer_en": "A mentally healthy person possesses emotional balance, self-control, empathy, and positive thinking. They can handle interpersonal conflicts calmly, respect diverse opinions, communicate politely, and contribute to social harmony, thereby sustaining healthy relationships.",
+          "answer_np": "मानसिक रूपमा स्वस्थ व्यक्तिमा सकारात्मक सोच, संवेग नियन्त्रण र सामाजिक सद्भाव कायम राख्ने क्षमता हुन्छ। उसले तनाव व्यवस्थापन गरी अरूको भावनाको आदर गर्छ र समाजमा मेलमिलापपूर्ण सम्बन्ध कायम राख्छ।"
+        },
+        {
+          "question_number": "3.i",
+          "type": "qa",
+          "question_en": "What is a drug? Write down four reasons for consuming it.",
+          "question_np": "लागुपदार्थ भनेको के हो? यसको सेवन गर्नुका चार कारणहरू लेख्नुहोस्।",
+          "answer_en": "A drug is any chemical or natural substance that alters physical, mental, or emotional functioning when consumed. Four reasons for abuse: 1. Peer pressure and bad company. 2. Curiosity and desire to experiment. 3. Mental stress, depression, or family disputes. 4. Lack of awareness about harmful impacts.",
+          "answer_np": "शरीर र मस्तिष्कको सामान्य कार्यप्रणालीमा परिवर्तन ल्याउने रासायनिक वा प्राकृतिक पदार्थलाई लागुपदार्थ भनिन्छ। सेवन गर्नुका चार कारणहरू: १. साथीभाइको नराम्रो सङ्गत र दबाब। २. कौतूहलता र नयाँ अनुभव गर्ने उत्सुकता। ३. मानसिक तनाव र पारिवारिक अशान्ति। ४. यसका हानिकारक असरहरूबारे सचेतनाको कमी।"
+        },
+        {
+          "question_number": "3.j",
+          "type": "qa",
+          "question_en": "Make a list of ways to avoid the abuse of drug.",
+          "question_np": "लागुपदार्थको दुर्व्यसनबाट बच्ने उपायहरूको सूची बनाउनुहोस्।",
+          "answer_en": "1. Stay away from bad company and peer pressure. 2. Engage actively in sports, music, and creative arts during leisure. 3. Discuss personal problems with parents or teachers. 4. Participate in anti-drug awareness campaigns in the community.",
+          "answer_np": "१. खराब सङ्गत र दबाबबाट टाढै रहने। २. फुर्सदको समयमा खेलकुद, सङ्गीत र सिर्जनात्मक कार्यमा लाग्ने। ३. समस्या पर्दा अभिभावक वा शिक्षकसँग परामर्श लिने। ४. दुर्व्यसनविरुद्धका सचेतना कार्यक्रममा सहभागी हुने।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title_en": "Nutrition and Food Security",
+      "chapter_title_np": "पोषण र खाद्य सुरक्षा",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "match",
+          "question_en": "Match the following:",
+          "question_np": "जोडा मिलाउनुहोस्:",
+          "pairs": [
+            {
+              "left_en": "a. Provide energy under normal circumstances",
+              "right_en": "iv. Carbohydrates",
+              "left_np": "क. सामान्य अवस्थामा ऊर्जा दिने",
+              "right_np": "४. कार्बोहाइड्रेट"
+            },
+            {
+              "left_en": "b. Build and maintain the body",
+              "right_en": "iii. Protein",
+              "left_np": "ख. शरीरको वृद्धि विकास र मर्मत गर्ने",
+              "right_np": "३. प्रोटिन"
+            },
+            {
+              "left_en": "c. Provide energy in case of additional activity",
+              "right_en": "ii. Fats",
+              "left_np": "ग. अतिरिक्त कार्यका लागि ऊर्जा दिने",
+              "right_np": "२. बोसो/फ्याट"
+            },
+            {
+              "left_en": "d. Provide protection and prevent disease",
+              "right_en": "i. Vitamins / v. Minerals",
+              "left_np": "घ. रोगबाट जोगाउने र सुरक्षा दिने",
+              "right_np": "१. भिटामिन / ५. खनिज"
+            }
+          ]
+        },
+        {
+          "question_number": "2.a",
+          "type": "qa",
+          "question_en": "What is a nutrient? Mention the types of nutrients based on the function with examples.",
+          "question_np": "पोषक तत्त्व भनेको के हो? कार्यका आधारमा पोषक तत्त्वका प्रकारहरू उदाहरणसहित उल्लेख गर्नुहोस्।",
+          "answer_en": "Nutrients are chemical substances present in food that provide energy, build body tissues, and protect against diseases. Types based on function: 1. Energy-giving nutrients (Carbohydrates & Fats - Rice, Ghee). 2. Body-building nutrients (Proteins - Pulses, Eggs, Meat). 3. Protective nutrients (Vitamins & Minerals - Green leafy vegetables, Fruits).",
+          "answer_np": "खानामा पाइने रासायनिक तत्त्वहरू जसले शरीरलाई ऊर्जा दिन्छन्, वृद्धि विकास गर्छन् र रोगबाट बचाउँछन्, तिनलाई पोषक तत्त्व भनिन्छ। कार्यका आधारमा प्रकारहरू: १. ऊर्जा दिने पोषक तत्त्व (कार्बोहाइड्रेट र बोसो - भात, घिउ)। २. शरीर निर्माण गर्ने पोषक तत्त्व (प्रोटिन - दाल, अण्डा)। ३. सुरक्षा दिने पोषक तत्त्व (भिटामिन र खनिज - सागपात, फलफूल)।"
+        },
+        {
+          "question_number": "2.b",
+          "type": "qa",
+          "question_en": "Write down the main effects of using junk food.",
+          "question_np": "जङ्क फुड (तयारी खाना) को प्रयोगका मुख्य असरहरू लेख्नुहोस्।",
+          "answer_en": "Main effects of eating junk food: 1. Causes malnutrition and nutritional deficiency. 2. Increases risk of obesity, diabetes, and heart ailments. 3. Digestive issues like gastritis and constipation. 4. Reduces immune capacity and physical stamina.",
+          "answer_np": "जङ्क फुडका मुख्य असरहरू: १. कुपोषण र आवश्यक पोषक तत्त्वको कमी हुने। २. मोटोपन, मधुमेह र मुटुरोगको जोखिम बढ्ने। ३. ग्यास्ट्रिक र कब्जियत जस्ता पाचन समस्या हुने। ४. रोगप्रतिरोधात्मक क्षमता घट्ने।"
+        },
+        {
+          "question_number": "2.c",
+          "type": "qa",
+          "question_en": "What are the things to consider when choosing a healthy school meal?",
+          "question_np": "विद्यालयको स्वस्थ खाजा छनोट गर्दा ध्यान दिनुपर्ने कुराहरू के के हुन्?",
+          "answer_en": "Things to consider: 1. Select fresh, locally available, nutritious foods. 2. Maintain balanced proportion of carbohydrates, proteins, and vitamins. 3. Ensure strict hygiene during preparation and serving. 4. Avoid packaged junk food and carbonated drinks completely.",
+          "answer_np": "ध्यान दिनुपर्ने कुराहरू: १. स्थानीयस्तरमा पाइने ताजा र पोषिलो खानेकुरा समावेश गर्ने। २. कार्बोहाइड्रेट, प्रोटिन र भिटामिन सन्तुलित मात्रामा मिलाउने। ३. खाजा पकाउँदा र राख्दा सरसफाइमा ध्यान दिने। ४. चाउचाउ, कुरकुरे र चिसो पेय पदार्थ पूर्ण रूपमा त्याग्ने।"
+        },
+        {
+          "question_number": "2.d",
+          "type": "qa",
+          "question_en": "What is food adulteration? Write down ways to prevent its effects.",
+          "question_np": "खाद्य मिसावट भनेको के हो? यसका असरबाट बच्ने उपायहरू लेख्नुहोस्।",
+          "answer_en": "Food adulteration is the unethical mixing of inferior, inedible, or harmful substances into food items for illegal profit. Ways to prevent: 1. Purchase seal-packed goods with quality assurance marks. 2. Wash grains, fruits, and vegetables thoroughly before cooking. 3. Report adulterating traders to government authorities. 4. Consume fresh home-cooked meals.",
+          "answer_np": "नाफा कमाउने नियतले खाद्य वस्तुमा कम गुणस्तरका, अखाद्य वा हानिकारक पदार्थ मिसाउने कार्यलाई खाद्य मिसावट भनिन्छ। बच्ने उपाय: १. गुणस्तर प्रमाणित छाप भएका सिलबन्दी सामान मात्र किन्ने। २. तरकारी र खाद्यान्न राम्ररी पखालेर मात्र पकाउने। ३. मिसावट गर्ने व्यापारीविरुद्ध उजुरी दिने। ४. घरमै तयार पारिएको ताजा खाना खाने।"
+        },
+        {
+          "question_number": "2.e",
+          "type": "qa",
+          "question_en": "Write down four ways to avoid the effects of toxic foods.",
+          "question_np": "विषाक्त खानाको असरबाट बच्ने चार उपायहरू लेख्नुहोस्।",
+          "answer_en": "1. Do not eat expired, decayed, or foul-smelling food. 2. Wash fruits and vegetables properly to clean pesticide residues. 3. Store food in covered, clean, and cool places. 4. Avoid consuming unhygienic street food sold in open environments.",
+          "answer_np": "१. म्याद गुज्रिएका वा बिग्रेका खानेकुरा नखाने। २. तरकारी र फलफूल राम्ररी पखालेर मात्र प्रयोग गर्ने। ३. खानेकुरालाई सफा ठाउँमा छोपेर राख्ने। ४. बाटोमा खुला बेचिने अस्वस्थकर खानेकुरा नखाने।"
+        },
+        {
+          "question_number": "2.f",
+          "type": "qa",
+          "question_en": "Make a list of the effects of food adulteration on our health.",
+          "question_np": "खाद्य मिसावटले हाम्रो स्वास्थ्यमा पार्ने असरहरूको सूची बनाउनुहोस्।",
+          "answer_en": "1. Food poisoning, diarrhea, and vomiting. 2. Severe damage to internal organs like liver and kidneys. 3. Increased risk of cancer due to non-edible chemical dyes. 4. Stunted physical and mental growth in children.",
+          "answer_np": "१. खाद्य विषाक्तता (फुड पोइजनिङ) र झाडापखाला हुने। २. कलेजो र मिर्गौलामा गम्भीर क्षति पुग्ने। ३. अखाद्य रासायनिक रङका कारण क्यान्सर हुने जोखिम। ४. बालबालिकाको वृद्धि विकास रोकिने।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title_en": "Disease, Safety and First Aid",
+      "chapter_title_np": "रोग, सुरक्षा र प्राथमिक उपचार",
+      "exercises": [
+        {
+          "question_number": "1.(i)",
+          "type": "mcq",
+          "question_en": "What is the disease transmitted by contaminated air?",
+          "question_np": "दूषित हावाबाट सर्ने रोग कुन हो?",
+          "options_en": [
+            "a. HIV and AIDS",
+            "b. Smallpox",
+            "c. Hepatitis 'B'",
+            "d. Diarrhea"
+          ],
+          "options_np": [
+            "क. एचआईभी र एड्स",
+            "ख. दादुरा/स्मोलपक्स",
+            "ग. हेपाटाइटिस 'बी'",
+            "घ. झाडापखाला"
+          ],
+          "answer_en": "b. Smallpox",
+          "answer_np": "ख. दादुरा/स्मोलपक्स"
+        },
+        {
+          "question_number": "1.(ii)",
+          "type": "mcq",
+          "question_en": "What is the disease transmitted by the use of infected needles or blood?",
+          "question_np": "संक्रमित सुई वा रगतको प्रयोगबाट सर्ने रोग कुन हो?",
+          "options_en": [
+            "a. Tuberculosis",
+            "b. Whooping cough",
+            "c. Hepatitis 'B'",
+            "d. Cholera"
+          ],
+          "options_np": [
+            "क. क्षयरोग",
+            "ख. लहरे खोकी",
+            "ग. हेपाटाइटिस 'बी'",
+            "घ. हैजा"
+          ],
+          "answer_en": "c. Hepatitis 'B'",
+          "answer_np": "ग. हेपाटाइटिस 'बी'"
+        },
+        {
+          "question_number": "1.(iii)",
+          "type": "mcq",
+          "question_en": "Which disease does not transmit when living together and eating together?",
+          "question_np": "सँगै बस्दा र सँगै खाँदा नसर्ने रोग कुन हो?",
+          "options_en": [
+            "a. Scabies",
+            "b. Whooping cough",
+            "c. Cholera",
+            "d. HIV and AIDS"
+          ],
+          "options_np": [
+            "क. लुतो",
+            "ख. लहरे खोकी",
+            "ग. हैजा",
+            "घ. एचआईभी र एड्स"
+          ],
+          "answer_en": "d. HIV and AIDS",
+          "answer_np": "घ. एचआईभी र एड्स"
+        },
+        {
+          "question_number": "1.(iv)",
+          "type": "mcq",
+          "question_en": "What is not there in the first aid box?",
+          "question_np": "प्राथमिक उपचार बक्समा के हुँदैन?",
+          "options_en": [
+            "a. Thermometer",
+            "b. Soap",
+            "c. Bandages",
+            "d. Antibiotic medicine"
+          ],
+          "options_np": [
+            "क. थर्मोमिटर",
+            "ख. साबुन",
+            "ग. ब्यान्डेज",
+            "घ. एन्टिबायोटिक औषधि"
+          ],
+          "answer_en": "d. Antibiotic medicine",
+          "answer_np": "घ. एन्टिबायोटिक औषधि"
+        },
+        {
+          "question_number": "1.(v)",
+          "type": "mcq",
+          "question_en": "In which color of the traffic light, we should carefully cross the road?",
+          "question_np": "ट्राफिक लाइटको कुन रङ बल्दा ध्यानपूर्वक बाटो काट्नुपर्छ?",
+          "options_en": [
+            "a. Green",
+            "b. Yellow",
+            "c. Red",
+            "d. White"
+          ],
+          "options_np": [
+            "क. हरियो",
+            "ख. पहेंलो",
+            "ग. रातो",
+            "घ. सेतो"
+          ],
+          "answer_en": "a. Green",
+          "answer_np": "क. हरियो"
+        },
+        {
+          "question_number": "2.a",
+          "type": "qa",
+          "question_en": "Write the symptoms of tuberculosis and its preventive measures.",
+          "question_np": "क्षयरोगका लक्षण र यसका रोकथामका उपायहरू लेख्नुहोस्।",
+          "answer_en": "Symptoms: Coughing for more than 2 weeks, chest pain, mild fever in evenings, weight loss, blood in sputum. Prevention: BCG vaccination at birth, covering mouth when coughing, staying in well-ventilated rooms, avoiding close contact with active TB patients.",
+          "answer_np": "लक्षणहरू: २ हप्ताभन्दा बढी लगातार खोकी लाग्ने, छाती दुख्ने, साँझपख ज्वरो आउने, तौल घट्ने, खकारमा रगत देखिने। रोकथाम: जन्मनासाथ बिसीजी खोप लगाउने, खोक्दा मुख ढाक्ने, घरमा हावा आउजाउ हुने व्यवस्था मिलाउने।"
+        },
+        {
+          "question_number": "2.b",
+          "type": "qa",
+          "question_en": "Prepare a list of symptoms and preventative measures of the diseases transferred through infected syringe/blood.",
+          "question_np": "संक्रमित सुई वा रगतबाट सर्ने रोगका लक्षण र रोकथामका उपायहरूको सूची बनाउनुहोस्।",
+          "answer_en": "Diseases: Hepatitis B, Hepatitis C, HIV/AIDS. Symptoms: Fatigue, fever, loss of appetite, jaundice (yellow skin/eyes), joint pain. Prevention: Use single-use disposable syringes, screen blood thoroughly before transfusion, avoid sharing razors or piercing needles.",
+          "answer_np": "रोगहरू: हेपाटाइटिस बी, सी र एचआईभी/एड्स। लक्षणहरू: अत्यधिक थकान, ज्वरो, भोक नलाग्ने, जन्डिस (आँखा पहेंलो हुने)। रोकथामका उपाय: सधैँ नयाँ निःसंक्रमित सुई प्रयोग गर्ने, रगत जाँच गरेर मात्र लिने, ब्लेड वा तिखा औजार साटासाट नगर्ने।"
+        },
+        {
+          "question_number": "2.c",
+          "type": "qa",
+          "question_en": "How are HIV and AIDS transmitted? Suggest ways to prevent it.",
+          "question_np": "एचआईभी र एड्स कसरी सर्छ? यसबाट बच्ने उपायहरू सुझाव दिनुहोस्।",
+          "answer_en": "Transmission: Unsafe sexual contact with an infected person, sharing infected needles, transfusion of contaminated blood, mother to child during pregnancy/birth. Prevention: Practice safe sexual behavior, use sterile syringes, test blood before transfusion, administer antiretroviral therapy during pregnancy.",
+          "answer_np": "सर्ने माध्यम: संक्रमित व्यक्तिसँग असुरक्षित यौन सम्पर्क, संक्रमित सुईको प्रयोग, दूषित रगत सञ्चार, र संक्रमित आमाबाट बच्चामा। रोकथाम: सुरक्षित यौन व्यवहार अपनाउने, निःसंक्रमित सुई मात्र प्रयोग गर्ने, रगत जाँच गरेर मात्र लिने।"
+        },
+        {
+          "question_number": "2.d",
+          "type": "qa",
+          "question_en": "How can tonsillitis and pharyngitis be prevented? Mention the measures.",
+          "question_np": "टन्सिलाइटिस र फ्यारिन्जाइटिसबाट कसरी बच्न सकिन्छ? उपायहरू उल्लेख गर्नुहोस्।",
+          "answer_en": "Prevention measures: 1. Avoid drinking cold water or ice creams. 2. Gargle regularly with warm salt water. 3. Keep neck and throat warm in cold weather. 4. Maintain oral cleanliness and avoid smoking/dust.",
+          "answer_np": "रोकथामका उपाय: १. अत्यधिक चिसो पानी र आइसक्रिम नखाने। २. मनतातो नुन पानीले दिनहुँ कुल्ला गर्ने। ३. जाडो मौसममा घाँटी न्यानो राख्ने। ४. मुखको सरसफाइ गर्ने र धुलोधुवाँबाट बच्ने।"
+        },
+        {
+          "question_number": "2.e",
+          "type": "qa",
+          "question_en": "What is first aid? How can we do first aid in case of electric shock, mention the treatment method?",
+          "question_np": "प्राथमिक उपचार भनेको के हो? बिजुलीको झट्का लाग्दा कसरी प्राथमिक उपचार गर्ने, विधि उल्लेख गर्नुहोस्।",
+          "answer_en": "First aid is the immediate assistance given to an injured or sick person before professional medical help arrives. Electric shock first aid: 1. Switch off main power immediately. 2. Separate victim from wire using dry non-conductive wood/plastic. 3. Check breathing and pulse; give CPR if breathing stops. 4. Transport victim immediately to hospital.",
+          "answer_np": "बिरामी वा घाइतेलाई अस्पताल पुर्‍याउनुअघि घटनास्थलमै दिइने तात्कालिक उपचारलाई प्राथमिक उपचार भनिन्छ। बिजुलीको झट्का लाग्दा: १. मेन स्विच बन्द गर्ने। २. सुकेको काठ वा प्लास्टिकले घाइतेलाई तारबाट अलग्याउने। ३. सास र नाडी जाँच गरी सीपीआर (CPR) दिने। ४. तुरुन्त अस्पताल लैजाने।"
+        },
+        {
+          "question_number": "2.f",
+          "type": "qa",
+          "question_en": "List out the measures to prevent road accidents.",
+          "question_np": "सडक दुर्घटना रोक्ने उपायहरूको सूची बनाउनुहोस्।",
+          "answer_en": "1. Obey traffic signals and signs strictly. 2. Cross roads at zebra crossings or sky bridges. 3. Walk on footpaths. 4. Do not drive under influence of alcohol or use mobile phones while driving. 5. Wear helmets and seatbelts.",
+          "answer_np": "१. ट्राफिक नियम र सङ्केतको पालना गर्ने। २. जेब्रा क्रसिङ वा आकाशे पुलबाट मात्र बाटो काट्ने। ३. फुटपाथबाट हिँड्ने। ४. गाडी हाँक्दा मोबाइल प्रयोग नगर्ने र मदिरा सेवन नगर्ने। ५. हेल्मेट र सिटबेल्टको प्रयोग गर्ने।"
+        },
+        {
+          "question_number": "2.g",
+          "type": "qa",
+          "question_en": "What materials are kept in the first aid box? Prepare a table by mentioning the names and functions of those materials.",
+          "question_np": "प्राथमिक उपचार बक्समा के कस्ता सामग्रीहरू राखिन्छन्? नाम र कार्य उल्लेख गरी तालिका बनाउनुहोस्।",
+          "answer_en": "1. Bandage/Gauze: Cover and wrap wounds. 2. Antiseptic lotion (Dettol/Betadine): Disinfect wounds. 3. Cotton: Clean blood/fluids. 4. Scissors: Cut tape and bandages. 5. Thermometer: Measure body temperature. 6. ORS (Jeevan Jal): Treat dehydration.",
+          "answer_np": "१. ब्यान्डेज/गजपट्टी: घाउ बाँध्न र छोप्न। २. एन्टिसेप्टिक झोल: घाउ सफा गर्न। ३. कपास: रगत र फोहोर पुछ्न। ४. कैंची: पट्टी काट्न। ५. थर्मोमिटर: तापक्रम नाप्न। ६. जीवनजल: जलवियोजन रोक्न।"
+        },
+        {
+          "question_number": "2.h",
+          "type": "qa",
+          "question_en": "Write first aid methods for snake bites.",
+          "question_np": "सर्पदंशको प्राथमिक उपचार विधि लेख्नुहोस्।",
+          "answer_en": "1. Keep victim calm and still to slow venom spread. 2. Immobilize bitten limb with splint/bandage. 3. Wash bite area gently with soap and water. 4. Transport immediately to anti-snake venom treatment hospital. 5. Do NOT cut wound or suck venom.",
+          "answer_np": "१. बिरामीलाई नआत्तिन भनी हलचल नगरी राख्ने। २. डसेको अङ्गलाई नहल्लाई पट्टी बाँध्ने। ३. घाउलाई सफा पानी र साबुनले पखाल्ने। ४. बिना ढिलाइ सर्पदंश उपचार केन्द्र पुर्‍याउने। ५. घाउ काट्ने वा विष चुस्ने काम नगर्ने।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title_en": "Sexual and Reproductive Health",
+      "chapter_title_np": "यौन तथा प्रजनन स्वास्थ्य",
+      "exercises": [
+        {
+          "question_number": "1.a",
+          "type": "fill_blanks",
+          "question_en": "Sexuality refers to the totality of values and beliefs, expression, management, etc. related to ........",
+          "question_np": "यौनिकता भन्नाले ........ सँग सम्बन्धित मूल्यमान्यता, अभिव्यक्ति र व्यवस्थापनको समग्रतालाई बुझाउँछ।",
+          "answer_en": "sex",
+          "answer_np": "यौन"
+        },
+        {
+          "question_number": "1.b",
+          "type": "fill_blanks",
+          "question_en": "People who have a sexual relationship between men and women are people with ........ identity.",
+          "question_np": "पुरुष र महिलाबीच यौन सम्बन्ध राख्ने मानिसहरू ........ परिचय भएका व्यक्ति हुन्।",
+          "answer_en": "heterosexual",
+          "answer_np": "विषमलैंगिक (Heterosexual)"
+        },
+        {
+          "question_number": "1.c",
+          "type": "fill_blanks",
+          "question_en": "Safe sexual practices protect from ........ and fatal diseases.",
+          "question_np": "सुरक्षित यौन व्यवहारले ........ र घातक रोगहरूबाट बचाउँछ।",
+          "answer_en": "unwanted pregnancy",
+          "answer_np": "अनिच्छुक गर्भधारण"
+        },
+        {
+          "question_number": "1.d",
+          "type": "fill_blanks",
+          "question_en": "Adolescents should be given different roles in ........ work to manage the problems that come with adolescence.",
+          "question_np": "किशोरकिशोरीहरूलाई किशोरावस्थाका समस्या व्यवस्थापन गर्न ........ कार्यमा भूमिका दिनुपर्छ।",
+          "answer_en": "family / community",
+          "answer_np": "पारिवारिक"
+        },
+        {
+          "question_number": "1.e",
+          "type": "fill_blanks",
+          "question_en": "Sexuality education helps to learn ........ related topics, and teach positive sexual behavior and conduct.",
+          "question_np": "यौनिकता शिक्षाले ........ सम्बन्धी विषय सिक्न र सकारात्मक व्यवहार गर्न मद्दत गर्छ।",
+          "answer_en": "sexual health",
+          "answer_np": "यौन स्वास्थ्य"
+        },
+        {
+          "question_number": "1.f",
+          "type": "fill_blanks",
+          "question_en": "Adolescent-friendly sexual and reproductive ........ helps to manage and solve the problems of adolescence.",
+          "question_np": "किशोरकिशोरीमैत्री यौन तथा प्रजनन ........ ले किशोरावस्थाका समस्या समाधान गर्न मद्दत गर्छ।",
+          "answer_en": "health service",
+          "answer_np": "स्वास्थ्य सेवा"
+        },
+        {
+          "question_number": "1.g",
+          "type": "fill_blanks",
+          "question_en": "Sexuality education is ........ to change the knowledge and behavior related to sexuality.",
+          "question_np": "यौनिकतासम्बन्धी ज्ञान र व्यवहारमा परिवर्तन ल्याउन यौनिकता शिक्षा ........ छ।",
+          "answer_en": "essential / necessary",
+          "answer_np": "आवश्यक"
+        },
+        {
+          "question_number": "2.a",
+          "type": "qa",
+          "question_en": "People with different gender identities should be treated equally, why?",
+          "question_np": "फरक लैङ्गिक पहिचान भएका मानिसहरूलाई समान व्यवहार गर्नुपर्छ, किन?",
+          "answer_en": "People with diverse gender identities (male, female, transgender, intersex) should be treated equally because human rights belong to everyone equally. Equal treatment promotes social justice, mental well-being, dignity, and allows everyone to contribute fully to society without discrimination.",
+          "answer_np": "फरक लैङ्गिक पहिचान भएका मानिसहरूलाई समान व्यवहार गर्नुपर्छ किनभने मानव अधिकार सबैका लागि बराबर हुन्छ। समानताले सामाजिक न्याय, मानसिक शान्ति र विभेदमुक्त वातावरण निर्माण गर्छ।"
+        },
+        {
+          "question_number": "2.b",
+          "type": "qa",
+          "question_en": "What is sexual orientation? Why is information on sexual orientation necessary? Present your views.",
+          "question_np": "यौनिक अभिमुखीकरण भनेको के हो? यसबारे जानकारी हुनु किन आवश्यक छ? विचार प्रस्तुत गर्नुहोस्।",
+          "answer_en": "Sexual orientation is an individual's emotional, romantic, or sexual attraction to persons of opposite sex, same sex, or both sexes. Information is necessary to eradicate social stigma, prevent discrimination, safeguard mental health, and foster an inclusive society.",
+          "answer_np": "यौनिक अभिमुखीकरण भन्नाले पुरुष, महिला वा दुवैप्रति हुने भावनात्मक र यौनिक आकर्षणको अवस्थालाई बुझाउँछ। यसबारे जानकारी हुनाले समाजमा विद्यमान भ्रम र अन्धविश्वास अन्त्य भई समानता कायम हुन्छ।"
+        },
+        {
+          "question_number": "2.c",
+          "type": "qa",
+          "question_en": "What are the misconceptions and superstitions about menstruation existing in your society? Mention the effects it has on reproductive health.",
+          "question_np": "महिनावारीसम्बन्धी समाजमा विद्यमान भ्रम र अन्धविश्वास के कस्ता छन्? यसले प्रजनन स्वास्थ्यमा पार्ने असर उल्लेख गर्नुहोस्।",
+          "answer_en": "Superstitions: Treating menstruating women as impure, practicing Chhaupadi (isolation in sheds), barring them from kitchen/temples/taps. Effects: Causes severe reproductive tract infections, depression, mental stress, and risks of animal attacks or suffocation in sheds.",
+          "answer_np": "अन्धविश्वासहरू: महिनावारी भएकी महिलालाई अछुत मान्ने, छाउपडी गोठमा राख्ने, भान्सा र धारामा जान नदिने। असरहरू: प्रजनन अङ्गमा संक्रमण हुने, मानसिक तनाव बढ्ने र गोठमा ज्यान जाने जोखिम हुने।"
+        },
+        {
+          "question_number": "2.d",
+          "type": "qa",
+          "question_en": "What is safe sexual behavior? Write down why adolescents should follow safe sexual behaviors.",
+          "question_np": "सुरक्षित यौन व्यवहार भनेको के हो? किशोरकिशोरीले सुरक्षित यौन व्यवहार किन अपनाउनुपर्छ?",
+          "answer_en": "Safe sexual behavior refers to responsible, mutually agreed sexual practices that protect against unwanted pregnancy and sexually transmitted infections (STIs/HIV). Adolescents should follow it to ensure healthy reproductive growth, avoid unwanted pregnancies, and focus on their education.",
+          "answer_np": "अनिच्छुक गर्भधारण र एचआईभी/एड्स जस्ता यौन सरुवा रोगबाट जोगिएर गरिने संयमित र जिम्मेवार यौन व्यवहारलाई सुरक्षित यौन व्यवहार भनिन्छ। किशोरकिशोरीले स्वास्थ्य रक्षा र उमेर नपुगी गर्भ रहने समस्याबाट बच्न यो अपनाउनुपर्छ।"
+        },
+        {
+          "question_number": "2.e",
+          "type": "qa",
+          "question_en": "What is an adolescent-friendly sexual and reproductive health service necessary? Highlight its need.",
+          "question_np": "किशोरकिशोरीमैत्री यौन तथा प्रजनन स्वास्थ्य सेवा किन आवश्यक छ? यसको आवश्यकतामाथि प्रकाश पार्नुहोस्।",
+          "answer_en": "Adolescent-friendly health services are necessary to provide confidential, non-judgmental counseling and healthcare tailored to pubertal changes, menstrual hygiene, STI prevention, and emotional well-being without fear or hesitation.",
+          "answer_np": "किशोरकिशोरीमा आउने शारीरिक र मानसिक परिवर्तनसँगै उनीहरूका जिज्ञासालाई गोप्य र बिनासङ्कोच समाधान गर्न यो सेवा आवश्यक छ। यसले प्रजनन् सरसफाइ र गलत बाटोमा लाग्नबाट जोगाउँछ।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title_en": "Physical Exercise and Drill",
+      "chapter_title_np": "शारीरिक व्यायाम र ड्रिल",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "qa",
+          "question_en": "What do you mean by physical training?",
+          "question_np": "शारीरिक तालिम भन्नाले के बुझिन्छ?",
+          "answer_en": "Physical training refers to systematic, planned physical exercises performed to strengthen muscles, increase bodily flexibility, build stamina, and maintain overall physical fitness.",
+          "answer_np": "शरीरका अङ्ग, मांसपेशी र प्रणालीहरूलाई स्वस्थ, बलियो र लचिलो बनाउन गरिने योजनाबद्ध शारीरिक अभ्यास वा व्यायामलाई शारीरिक तालिम भनिन्छ।"
+        },
+        {
+          "question_number": "2",
+          "type": "qa",
+          "question_en": "Why do we need warm up exercise before practising physical training? Give any three reasons.",
+          "question_np": "शारीरिक तालिम गर्नुअघि शरीर तताउने (Warm up) व्यायाम किन गर्नुपर्छ? कुनै तीन कारण दिनुहोस्।",
+          "answer_en": "1. Increases muscle temperature and blood flow. 2. Prevents muscle cramps, joint sprains, and sports injuries. 3. Prepares the cardiovascular system and mind for intense sports activity.",
+          "answer_np": "१. शरीर र मांसपेशीमा रगतको प्रवाह बढाउँछ। २. मांसपेशी बाउँडिने र जोर्नी ठोकिने चोटपटकबाट बचाउँछ। ३. मुटु र मस्तिष्कलाई मुख्य खेलका लागि तयार पार्छ।"
+        },
+        {
+          "question_number": "3",
+          "type": "qa",
+          "question_en": "Mention the ways to exercise your feet and ankles.",
+          "question_np": "गोडा र गोलिगाँठोको व्यायाम गर्ने तरिकाहरू उल्लेख गर्नुहोस्।",
+          "answer_en": "1. Stand on toes and raise/lower heels continuously. 2. Rotate ankles clockwise and counter-clockwise. 3. Walk on heels and toes alternately.",
+          "answer_np": "१. गोडाको पञ्जाका भरमा उभिने र तलमाथि गर्ने। २. गोलिगाँठोलाई दायाँ-बायाँ र घुमाएर कसरत गराउने। ३. कुर्कुच्चा र पञ्जाको भरमा टेकेर हिँड्ने।"
+        },
+        {
+          "question_number": "4",
+          "type": "qa",
+          "question_en": "What are the things to be considered when exercising your legs, knees, and thighs? Write down.",
+          "question_np": "खुट्टा, घुँडा र तिघ्राको व्यायाम गर्दा ध्यान दिनुपर्ने कुराहरू के के हुन्? लेख्नुहोस्।",
+          "answer_en": "1. Begin with light warm-up exercises. 2. Avoid excessive bending or twisting of knees. 3. Perform exercises on a level, non-slippery ground. 4. Stop immediately if acute joint pain occurs.",
+          "answer_np": "१. सुरुमा हल्का व्यायाम गरी खुट्टा तताउने। २. घुँडालाई अनावश्यक रूपमा बंग्याउने वा मोड्ने नगर्ने। ३. समतल र सुरक्षित मैदानमा कसरत गर्ने। ४. जोर्नी दुखेमा तुरुन्तै अभ्यास रोक्ने।"
+        },
+        {
+          "question_number": "5",
+          "type": "qa",
+          "question_en": "\"Drills develop discipline and social qualities\". Justify this statement.",
+          "question_np": "\"ड्रिलले अनुशासन र सामाजिक गुणको विकास गराउँछ\"। यो भनाइको औचित्य पुष्टि गर्नुहोस्।",
+          "answer_en": "Drill involves performing group movements in uniform rhythm following specific commands. It instills prompt obedience, teamwork, mutual coordination, leadership, and group unity, thereby developing discipline and social qualities.",
+          "answer_np": "ड्रिलमा कमान्डरको हुकुम अनुसार सबैले एउटै ताल र लयमा सामूहिक कार्य गर्नुपर्छ। यसले आज्ञापालन, अनुशासन, टोली भावना, नेतृत्व क्षमता र सामाजिक सद्भावको विकास गराउँछ।"
+        },
+        {
+          "question_number": "6",
+          "type": "qa",
+          "question_en": "Make a list of the commands you have practised in the classroom.",
+          "question_np": "कक्षाकोठामा अभ्यास गरेका कमान्ड (हुकुम) हरूको सूची बनाउनुहोस्।",
+          "answer_en": "1. Attention (सावधान) 2. Stand at ease (विश्राम) 3. Right turn (दाहिने फर्किऊ) 4. Left turn (बायाँ फर्किऊ) 5. About turn (पछाडि फर्किऊ) 6. Mark time (कदमताल) 7. Halt (थाम्) 8. Dismiss (विसर्जन).",
+          "answer_np": "१. सावधान (Attention) २. विश्राम (Stand at ease) ३. दाहिने फर्किऊ (Right turn) ४. बायाँ फर्किऊ (Left turn) ५. पछाडि फर्किऊ (About turn) ६. कदमताल (Mark time) ७. थाम् (Halt) ८. विसर्जन (Dismiss)।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title_en": "Athletics and Adventurous Activities",
+      "chapter_title_np": "एथलेटिक्स र साहसिक क्रियाकलापहरू",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "qa",
+          "question_en": "What is athletics? Write down with examples.",
+          "question_np": "एथलेटिक्स भनेको के हो? उदाहरणसहित लेख्नुहोस्।",
+          "answer_en": "Athletics is a collection of competitive sporting events involving fundamental physical movements such as running, jumping, and throwing. Examples: 100m sprint, 800m middle distance run, High jump, Long jump, Shot put.",
+          "answer_np": "दौडने, उफ्रने र फ्याँक्ने जस्ता प्राकृतिक शारीरिक क्षमतामा आधारित खेलहरूको समूहलाई एथलेटिक्स भनिन्छ। उदाहरण: १०० मिटर दौड, ८०० मिटर दौड, हाइजम्प, लङजम्प, सटपुट।"
+        },
+        {
+          "question_number": "2",
+          "type": "qa",
+          "question_en": "What are the races under the middle distance running?",
+          "question_np": "मध्यम दूरीको दौडअन्तर्गत कुन कुन दौडहरू पर्दछन्?",
+          "answer_en": "Middle distance running includes 800-meter and 1500-meter track races.",
+          "answer_np": "मध्यम दूरीको दौडअन्तर्गत ८०० मिटर र १५०० मिटरको दौड पर्दछन्।"
+        },
+        {
+          "question_number": "3",
+          "type": "qa",
+          "question_en": "Describe any one way of performing a high jump.",
+          "question_np": "हाइजम्प गर्ने कुनै एक शैलीको वर्णन गर्नुहोस्।",
+          "answer_en": "Straddle Technique: The jumper approaches the crossbar diagonally, lifts the lead leg high over the bar, clears the bar face-down with the body straddling horizontally, and lands safely on the landing cushion on their back/shoulders.",
+          "answer_np": "स्ट्र्याडल शैली (Straddle style): खेलाडी ढल्केको रेखाबाट कुद्दै आएर बारमाथिबाट पेट र छातीलाई तलतिर फर्काएर बार पन्छ्याउँदै म्याटमा अवतरण गर्छ।"
+        },
+        {
+          "question_number": "4",
+          "type": "qa",
+          "question_en": "What are the materials required for Shot put. Write down.",
+          "question_np": "सटपुट खेलका लागि आवश्यक सामग्रीहरू के के हुन्? लेख्नुहोस्।",
+          "answer_en": "1. Heavy spherical metal shot (ball of designated weight). 2. Throwing circle (2.135m diameter). 3. Stop board. 4. Measuring tape and landing sector.",
+          "answer_np": "१. निश्चित तौलको फलामको गोला (सटपुट)। २. प्रक्षेप वृत्त (२.१३५ मिटर व्यास भएको थ्रोइङ सर्कल)। ३. स्टप बोर्ड। ४. नाप्ने फिता र अवतरण क्षेत्र।"
+        },
+        {
+          "question_number": "5",
+          "type": "qa",
+          "question_en": "What adventurous activities can be done at your community and local level? Inquire and make a list.",
+          "question_np": "तपाईंको समुदाय र स्थानीय स्तरमा के कस्ता साहसिक क्रियाकलापहरू गर्न सकिन्छ? सूची बनाउनुहोस्।",
+          "answer_en": "1. Hiking and hill trekking. 2. River rafting and kayaking in local rivers. 3. Rock climbing on natural cliffs. 4. Zip-lining and jungle safari.",
+          "answer_np": "१. स्थानीय डाँडाकाँडामा हाइकिङ र पदयात्रा। २. स्थानीय नदीमा र्याफ्टिङ र कायकिङ। ३. रक क्लाइम्बिङ (चट्टान आरोहण)। ४. जिपलाइन र जङ्गल सफारी।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title_en": "Games",
+      "chapter_title_np": "खेलहरू",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "qa",
+          "question_en": "What is setting and spiking in a volleyball game?",
+          "question_np": "भलिबल खेलमा सेटिङ र स्पाइकिङ भनेको के हो?",
+          "answer_en": "Setting is the technique of tossing the ball softly high near the net using fingertips so a teammate can attack. Spiking (smashing) is hitting the set ball forcefully downwards over the net into opponent court.",
+          "answer_np": "सेटिङ: बललाई साथीले हान्न सक्ने गरी जालीनिजी औँलाका मद्दतले हावामा उचाल्ने काम। स्पाइकिङ: उचालिएको बललाई विपक्षीको कोर्टमा कडा प्रहार गरी अंक ल्याउने कला।"
+        },
+        {
+          "question_number": "2",
+          "type": "qa",
+          "question_en": "What are the basic skills of a football game?",
+          "question_np": "फुटबल खेलका आधारभूत सिपहरू के के हुन्?",
+          "answer_en": "Basic skills of football: 1. Kicking and Passing. 2. Dribbling. 3. Heading. 4. Trapping/Receiving. 5. Goalkeeping and Tackling.",
+          "answer_np": "फुटबलका आधारभूत सिपहरू: १. किकिङ र पासिङ (हान्ने र पास दिने)। २. ड्रिब्लिङ। ३. हेडिङ। ४. ट्र्यापिङ (बल नियन्त्रण)। ५. गोलकिपिङ।"
+        },
+        {
+          "question_number": "3",
+          "type": "qa",
+          "question_en": "How can we get points in a basketball game?",
+          "question_np": "बास्केटबल खेलमा अंक कसरी प्राप्त गर्न सकिन्छ?",
+          "answer_en": "Points are scored by shooting the basketball through opponent basket ring: 2 points for shots made inside three-point arc, 3 points for shots made beyond three-point arc, and 1 point for each free throw.",
+          "answer_np": "विपक्षीको बास्केट रिङभित्र बल छिराएर अंक प्राप्त गरिन्छ: थ्री-पोइन्ट रेखाभित्रबाट गोल गरेमा २ अंक, रेखाबाहिरबाट गोल गरेमा ३ अंक, र फ्रि-थ्रोबाट १ अंक पाइन्छ।"
+        },
+        {
+          "question_number": "4",
+          "type": "qa",
+          "question_en": "Introduce the basic skills of cricket such as bowling, batting and fielding.",
+          "question_np": "क्रिकेटका आधारभूत सिपहरू जस्तै बलिङ, ब्याटिङ र फिल्डिङको परिचय दिनुहोस्।",
+          "answer_en": "Batting: Hitting the bowled ball with a bat to score runs. Bowling: Delivering ball towards batsman to take wickets. Fielding: Stopping, catching, and returning ball to prevent runs.",
+          "answer_np": "ब्याटिङ: बलरले फालेको बललाई ब्याटले हानेर रन बनाउने काम। बलिङ: ब्याट्सम्यानलाई आउट गराउन नियमानुसार बल फाल्ने काम। फिल्डिङ: बल समात्ने, रोक्ने र रन बनाउन नदिने काम।"
+        },
+        {
+          "question_number": "5",
+          "type": "qa",
+          "question_en": "How do we practise kabaddi in court?",
+          "question_np": "कोर्टमा कवड्डी खेलको अभ्यास कसरी गरिन्छ?",
+          "answer_en": "Kabaddi is practiced on a rectangular court between two teams of 7 players. A raider enters opponent court repeatedly chanting \"Kabaddi\", attempts to touch defenders without breaking breath, and returns safely to home court.",
+          "answer_np": "कवड्डी खेल ७-७ जनाको दुई टोलीबीच खेलिन्छ। आक्रामक खेलाडी (रेडर) ले सासमा 'कवड्डी' भन्दै विपक्षी कोर्टमा गएर खेलाडी छोएर आफ्नो कोर्टमा फर्कने अभ्यास गरिन्छ।"
+        },
+        {
+          "question_number": "6",
+          "type": "qa",
+          "question_en": "How can we practise the Kho-kho game between two groups on the court?",
+          "question_np": "कोर्टमा दुई समूहबीच खो-खो खेलको अभ्यास कसरी गरिन्छ?",
+          "answer_en": "In Kho-Kho, 8 chasers sit in squares facing alternate directions while 1 active chaser runs after 3 defenders. Chasers pass the turn by touching a sitting player's back while loudly uttering \"Kho\".",
+          "answer_np": "खो-खोमा ८ जना चेजरहरू विपरित दिशामुख भई बस्छन् र १ जना सक्रिय चेजरले ३ जना रनरलाई लखेट्छन्। बसेका साथीलाई ढाडमा छोएर 'खो' दिएर पालो हस्तान्तरण गरिन्छ।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title_en": "Yoga",
+      "chapter_title_np": "योग",
+      "exercises": [
+        {
+          "question_number": "a",
+          "type": "qa",
+          "question_en": "Introduce Aahar and Pratyahar.",
+          "question_np": "आहार र प्रत्याहारको परिचय दिनुहोस्।",
+          "answer_en": "Aahar: Consumption of pure, balanced, and wholesome food (Satwik diet) to keep body and mind pure. Pratyahar: 5th stage of Ashtanga Yoga focusing on controlling and withdrawing senses from external mental distractions.",
+          "answer_np": "आहार: स्वास्थ्य र मनको शुद्धिका लागि खाइने सात्त्विक र सन्तुलित भोजन। प्रत्याहार: अष्टाङ्ग योगको पाँचौँ अङ्ग जसले इन्द्रियहरूलाई बाह्य विषयवस्तुबाट हटाएर नियन्त्रणमा राख्न सिकाउँछ।"
+        },
+        {
+          "question_number": "b",
+          "type": "qa",
+          "question_en": "Why should we practise micro yoga?",
+          "question_np": "हामीले सूक्ष्म योग किन अभ्यास गर्नुपर्छ?",
+          "answer_en": "Micro yoga (Sookshma Vyayama) should be practised to warm up the body, loosen stiff joints, enhance flexibility, and prepare muscles safely before performing intense yogasanas.",
+          "answer_np": "सूक्ष्म योगले शरीरलाई तताउँछ, जोर्नीहरूलाई लचिलो बनाउँछ र अप्ठ्यारा योगासनहरूका लागि शरीरलाई सुरक्षित रूपमा तयार पार्छ।"
+        },
+        {
+          "question_number": "c",
+          "type": "qa",
+          "question_en": "Write the benefits of Kapalbhati.",
+          "question_np": "कपालभातिको फाइदाहरू लेख्नुहोस्।",
+          "answer_en": "1. Purifies respiratory tract and lungs. 2. Stimulates abdominal organs and enhances digestion. 3. Improves brain oxygen supply and focus.",
+          "answer_np": "१. श्वसन नली र फोक्सोको शुद्धि गर्छ। २. पेटका अङ्ग सक्रिय बनाउँछ र पाचन बढाउँछ। ३. मस्तिष्कमा अक्सिजनको प्रवाह बढाउँछ।"
+        },
+        {
+          "question_number": "d",
+          "type": "qa",
+          "question_en": "How should we practise Pawan Muktasana?",
+          "question_np": "पवन मुक्तासन कसरी अभ्यास गर्नुपर्छ?",
+          "answer_en": "Lie flat on back, bend knees towards chest, clasp shins with hands, press thighs onto abdomen, exhale and raise head to touch nose to knees, hold posture, then slowly release.",
+          "answer_np": "उत्तानो परेर सुत्ने, घुँडा मोडेर छातीतिर ल्याउने, दुवै हातले घुँडा समातेर पेटमा थिच्ने र सासन फाल्दै टाउको उठाएर नाकले घुँडा छुने अभ्यास गर्ने।"
+        },
+        {
+          "question_number": "e",
+          "type": "qa",
+          "question_en": "What are the things to be considered while practising Matsyasana and Ustrasana?",
+          "question_np": "मत्स्यासन र उष्ट्रासन अभ्यास गर्दा ध्यान दिनुपर्ने कुराहरू के के हुन्?",
+          "answer_en": "Matsyasana: Avoid if suffering from high BP or neck injury. Ustrasana: Bend spine backwards gently according to capacity; stop if severe back pain or dizziness occurs.",
+          "answer_np": "मत्स्यासन गर्दा गर्दन वा कम्मरमा चोट भएकाले नगर्ने। उष्ट्रासन गर्दा क्षमताभन्दा बढी ढाड नमोड्ने र चक्कर लागेमा तुरुन्त रोक्ने।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title_en": "Introduction to Arts, Line art and Colour",
+      "chapter_title_np": "कलाको परिचय, रेखाचित्र र रङ",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "qa",
+          "question_en": "What is art? Why is art called a universal language?",
+          "question_np": "कला भनेको के हो? कलालाई किन विश्वव्यापी भाषा भनिन्छ?",
+          "answer_en": "Art is the creative expression of human thoughts, emotions, and imagination through visual, auditory, or performing mediums. It is called a universal language because art forms can be understood and appreciated by people across different cultures without spoken words.",
+          "answer_np": "मनका भावना, विचार र कल्पनालाई दृश्य वा शब्दका माध्यमबाट प्रस्तुत गर्ने कलात्मक अभिव्यक्तिलाई कला भनिन्छ। भाषा फरक भए पनि कलाको मर्म र सौन्दर्य सबैले बुझ्न सक्ने भएकाले यसलाई विश्वव्यापी भाषा भनिएको हो।"
+        },
+        {
+          "question_number": "2",
+          "type": "qa",
+          "question_en": "Write about both geometric shapes and organic shapes.",
+          "question_np": "ज्यामितीय आकार र प्राकृतिक (अङ्गी) आकार दुवैबारे लेख्नुहोस्।",
+          "answer_en": "Geometric shapes: Precise mathematical shapes created using drawing tools (e.g., square, circle, triangle, cube). Organic shapes: Free-form, irregular shapes found in nature (e.g., leaves, clouds, stones, flowers).",
+          "answer_np": "ज्यामितीय आकार: गणितीय नियम र औजारका मद्दतले कोरिने निश्चित आकार (वर्ग, वृत्त, त्रिभुज)। प्राकृतिक (अङ्गी) आकार: प्रकृतिमा पाइने अनिश्चित आकार (पात, बादल, ढुङ्गा)।"
+        },
+        {
+          "question_number": "3",
+          "type": "qa",
+          "question_en": "Explain what a colour is. What are warm colour and cool colour?",
+          "question_np": "रङ भनेको के हो स्पष्ट पार्नुहोस्। उष्ण रङ र शीतल रङ के के हुन्?",
+          "answer_en": "Colour is the visual property derived from the spectrum of light reflected into the eye. Warm colours (Red, Yellow, Orange) evoke feelings of warmth, brightness, and energy. Cool colours (Blue, Green, Violet) evoke feelings of peace, calm, and coolness.",
+          "answer_np": "दृष्टिमा प्रकाशको परावर्तनबाट उत्पन्न हुने दृश्य अनुभूतिलाई रङ भनिन्छ। उष्ण रङ: रातो, पहेंलो, सुन्तला (तातोपन र उज्यालोको महसुस गराउने)। शीतल रङ: निलो, हरियो, बैजनी (शान्ति र चिसोपनको महसुस गराउने)।"
+        },
+        {
+          "question_number": "4",
+          "type": "qa",
+          "question_en": "Describe the ways to make light colour and dark colour. Describe with an example.",
+          "question_np": "रङलाई फिक्का र गाढा बनाउने तरिकाहरू उदाहरणसहित वर्णन गर्नुहोस्।",
+          "answer_en": "Light colour (Tint): Created by adding white to a base colour (e.g. Blue + White = Light/Sky Blue). Dark colour (Shade): Created by adding black to a base colour (e.g. Blue + Black = Dark/Navy Blue).",
+          "answer_np": "फिक्का रङ: मूल रङमा सेतो मिसाएर बनाइन्छ (जस्तै: निलो + सेतो = आकाशे निलो)। गाढा रङ: मूल रङमा कालो मिसाएर बनाइन्छ (जस्तै: निलो + कालो = गाढा निलो)।"
+        },
+        {
+          "question_number": "5",
+          "type": "qa",
+          "question_en": "Draw any picture based on your imagination and colour it.",
+          "question_np": "आफ्नो कल्पनामा आधारित कुनै चित्र कोरेर रङ भर्नुहोस्।",
+          "answer_en": "Practical exercise: Students draw a scenery (mountains, house, river, trees) using pencil lines and apply appropriate poster or wax colours.",
+          "answer_np": "व्यावहारिक अभ्यास: विद्यार्थीहरूले आफ्नो कल्पना अनुसार हिमाल, घर र बगैँचाको चित्र कोरेर रङ भर्ने।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title_en": "Print making, Clay work, Collage and Construction",
+      "chapter_title_np": "छापकार्य, माटोको काम, कोलाज र निर्माण कार्य",
+      "exercises": [
+        {
+          "question_number": "1",
+          "type": "qa",
+          "question_en": "What is printmaking? Write down why printmaking is important.",
+          "question_np": "छापकार्य भनेको के हो? छापकार्य किन महत्त्वपूर्ण छ लेख्नुहोस्।",
+          "answer_en": "Printmaking is an art process of transferring impressions from a matrix/surface onto paper or fabric. Importance: 1. Allows replicating multiple copies of artwork. 2. Creates unique textures easily. 3. Used in commercial printing and textile decoration.",
+          "answer_np": "कुनै सतह वा ब्लकको छाप कागज वा कपडामा सार्ने प्रविधिलाई छापकार्य भनिन्छ। महत्त्व: १. एउटै कलाको धेरै प्रतिहरू तयार पार्न सकिने। २. कपडा र कागजमा आकर्षक बुट्टा छाप्न सकिने। ३. कम समय र लागतमा कलाकृति उत्पादन हुने।"
+        },
+        {
+          "question_number": "2",
+          "type": "qa",
+          "question_en": "Explain how relief printing works and use it to make some patterns.",
+          "question_np": "रिलिफ छापकार्यले कसरी काम गर्छ स्पष्ट पार्नुहोस्।",
+          "answer_en": "In relief printing, background non-printing areas are carved away leaving design areas raised. Ink is applied to raised surfaces and pressed onto paper to produce sharp prints.",
+          "answer_np": "रिलिफ छापकार्यमा छापिने भागलाई छाडी नछापिने भाग खोपेर होचो बनाइन्छ। अग्लो भागमा रङ लगाएर कागजमा थिची छाप निकालिन्छ।"
+        },
+        {
+          "question_number": "3",
+          "type": "qa",
+          "question_en": "Explain how clay works are made using coil method.",
+          "question_np": "कोइलिङ (कुण्डली) विधिबाट माटोका सामग्री कसरी बनाइन्छ स्पष्ट पार्नुहोस्।",
+          "answer_en": "In coil method, clay is rolled into long thin snake-like ropes. These coils are stacked sequentially layer by layer over a clay base and smoothed together to construct pots or vessels.",
+          "answer_np": "कोइलिङ विधिमा माटोलाई दुवै हत्केलाले घुमाएर लामो डोरी जस्तै डन्डी बनाइन्छ। ती डन्डीहरूलाई आधारमाथि घेर्दै थप्दै लगेर भाँडाको आकार दिइन्छ।"
+        },
+        {
+          "question_number": "4",
+          "type": "qa",
+          "question_en": "Write down the steps you need to follow to make a mixed-media collage.",
+          "question_np": "मिश्रित माध्यमको कोलाज बनाउन पालना गर्नुपर्ने चरणहरू लेख्नुहोस्।",
+          "answer_en": "1. Prepare a sturdy cardboard base. 2. Sketch the main composition layout. 3. Collect diverse materials (paper cuts, cloth pieces, dry leaves, thread). 4. Paste materials systematically using glue. 5. Allow it to dry completely.",
+          "answer_np": "१. बाक्लो कार्डबोर्डको आधार तयार पार्ने। २. चित्रको रूपरेखा कोर्ने। ३. कागजका टुक्रा, कपडा र पात जस्ता सामग्री जम्मा गर्ने। ४. गमले टाँस्ने। ५. सुक्न दिने।"
+        },
+        {
+          "question_number": "5",
+          "type": "qa",
+          "question_en": "Make a collage by using different materials.",
+          "question_np": "विभिन्न सामग्री प्रयोग गरी कोलाज चित्र तयार पार्नुहोस्।",
+          "answer_en": "Practical activity: Select a theme (Nature), arrange cutouts of textured papers, fabrics, and natural leaves, and glue them creatively on a backing board.",
+          "answer_np": "व्यावहारिक क्रियाकलाप: विद्यार्थीले कागज र कपडाका टुक्रा प्रयोग गरी कोलाज चित्र तयार पार्ने।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title_en": "Singing and Playing Instrument",
+      "chapter_title_np": "गायन र वादन",
+      "exercises": [
+        {
+          "question_number": "1.a",
+          "type": "mcq",
+          "question_en": "Which one of the following is called useful sound in music?",
+          "question_np": "सङ्गीतमा उपयोगी आवाजलाई के भनिन्छ?",
+          "options_en": [
+            "i. Naad",
+            "ii. Shruti",
+            "iii. Sam",
+            "iv. Swar"
+          ],
+          "options_np": [
+            "१. नाद",
+            "२. श्रुति",
+            "३. सम",
+            "४. स्वर"
+          ],
+          "answer_en": "iv. Swar / Naad",
+          "answer_np": "४. स्वर / नाद"
+        },
+        {
+          "question_number": "1.b",
+          "type": "mcq",
+          "question_en": "What is the first count of the taal (rhythm)?",
+          "question_np": "तालको पहिलो मात्रालाई के भनिन्छ?",
+          "options_en": [
+            "i. Naad",
+            "ii. Khaali",
+            "iii. Sam",
+            "iv. Bibhag"
+          ],
+          "options_np": [
+            "१. नाद",
+            "२. खाली",
+            "३. सम",
+            "४. विभाग"
+          ],
+          "answer_en": "iii. Sam",
+          "answer_np": "३. सम"
+        },
+        {
+          "question_number": "1.c",
+          "type": "mcq",
+          "question_en": "The art of combining emotional words and presenting through voice is called...",
+          "question_np": "मनमा उठेका भावपूर्ण शब्दहरूलाई आवाजका माध्यमबाट प्रस्तुत गर्ने कलालाई के भनिन्छ?",
+          "options_en": [
+            "i. Naad",
+            "ii. Badan",
+            "iii. Shruti",
+            "iv. Singing (gayen)"
+          ],
+          "options_np": [
+            "१. नाद",
+            "२. वादन",
+            "३. श्रुति",
+            "४. गायन"
+          ],
+          "answer_en": "iv. Singing (gayen)",
+          "answer_np": "४. गायन"
+        },
+        {
+          "question_number": "1.d",
+          "type": "mcq",
+          "question_en": "Which is the melodic instrument?",
+          "question_np": "सुर बाजा कुन हो?",
+          "options_en": [
+            "i. Madal",
+            "ii. Damphu",
+            "iii. Flute",
+            "iv. Tabla"
+          ],
+          "options_np": [
+            "१. मादल",
+            "२. डम्फू",
+            "३. बाँसुरी",
+            "४. तबला"
+          ],
+          "answer_en": "iii. Flute",
+          "answer_np": "३. बाँसुरी"
+        },
+        {
+          "question_number": "1.e",
+          "type": "mcq",
+          "question_en": "Which is rhythmic (Taal) instrument?",
+          "question_np": "ताल बाजा कुन हो?",
+          "options_en": [
+            "i. Khaijhadi",
+            "ii. Harmonium",
+            "iii. Flute",
+            "iv. Keyboard"
+          ],
+          "options_np": [
+            "१. खैँजडी",
+            "२. हार्मो नियम",
+            "३. बाँसुरी",
+            "४. किबोर्ड"
+          ],
+          "answer_en": "i. Khaijhadi",
+          "answer_np": "१. खैँजडी"
+        },
+        {
+          "question_number": "3.a",
+          "type": "qa",
+          "question_en": "What is singing? Write the importance of it.",
+          "question_np": "गायन भनेको के हो? यसको महत्त्व लेख्नुहोस्।",
+          "answer_en": "Singing is the musical expression of emotions, thoughts, and lyrics through melodious voice tuned with pitch and rhythm. Importance: Provides mental relaxation, preserves local culture, enhances artistic creativity.",
+          "answer_np": "सुर, ताल र लय मिलाएर आवाजका माध्यमबाट मनका भावना व्यक्त गर्ने कलालाई गायन भनिन्छ। महत्त्व: १. मानसिक आनन्द र मनोरञ्जन दिन्छ। २. संस्कृतिको जगेर्ना गर्छ। ३. प्रतिभा प्रस्फुटन गराउँछ।"
+        },
+        {
+          "question_number": "3.b",
+          "type": "qa",
+          "question_en": "Define musical terminologies: Sound, Naad, Shruti, Swar, Taal, Matra, Tali, Khaali.",
+          "question_np": "सङ्गीतका पारिभाषिक शब्दावलीको परिभाषा दिनुहोस्: ध्वनि, नाद, श्रुति, स्वर, ताल, मात्रा, ताली, खाली।",
+          "answer_en": "Sound: Auditory vibration. Naad: Musical sound. Shruti: Microtones audible in music. Swar: Seven primary notes (Sa, Re, Ga, Ma, Pa, Dha, Ni). Taal: Rhythmic time cycle. Matra: Beat unit. Tali: Clapped beat. Khaali: Unclapped wave beat.",
+          "answer_np": "ध्वनि: कानले सुन्ने आवाज। नाद: मधुर साङ्गीतिक आवाज। श्रुति: सुन्न सकिने साङ्गीतिक ध्वनि। स्वर: सात मुख्य सुर (सा, रे, ग, म, प, ध, नि)। ताल: सङ्गीतमा समय नाप्ने ढाँचा। मात्रा: तालको एकाइ। ताली: हत्केलाले हानेर दिइने अघात। खाली: ताली नदिई हावामा देखाइने अघात।"
+        },
+        {
+          "question_number": "3.c",
+          "type": "qa",
+          "question_en": "Differentiate between Kaharwa and Dadara taal.",
+          "question_np": "कहरवा र दादरा तालबीच फरक छुट्याउनुहोस्।",
+          "answer_en": "Kaharwa Taal has 8 Matras (beats) divided into 2 Bibhags (4-4), with Tali on beat 1 and Khaali on beat 5. Dadra Taal has 6 Matras divided into 2 Bibhags (3-3), with Tali on beat 1 and Khaali on beat 4.",
+          "answer_np": "कहरवा ताल: ८ मात्राको हुन्छ (४-४ मात्राका २ विभाग), १ मा ताली र ५ मा खाली। दादरा ताल: ६ मात्राको हुन्छ (३-३ मात्राका २ विभाग), १ मा ताली र ४ मा खाली।"
+        },
+        {
+          "question_number": "3.d",
+          "type": "qa",
+          "question_en": "How do we play Kaharwa and Dadra Taal? Explain the playing technique including bol, matra, taali and khaali.",
+          "question_np": "कहरवा र दादरा ताल कसरी बजाइन्छ? बोल, मात्रा, ताली र खालीसहित व्याख्या गर्नुहोस्।",
+          "answer_en": "Kaharwa (8 matra): Bol - Dha ge na ti na ka dhi na (Tali on 1, Khaali on 5). Dadra (6 matra): Bol - Dha dhi na / Dha ti na (Tali on 1, Khaali on 4). Played on Madal/Tabala rhythmically.",
+          "answer_np": "कहरवा (८ मात्रा): बोल- धा गे ना ती ना का धी ना (१ मा ताली, ५ मा खाली)। दादरा (६ मात्रा): बोल- धा धी ना / धा ती ना (१ मा ताली, ४ मा खाली)।"
+        },
+        {
+          "question_number": "3.e",
+          "type": "qa",
+          "question_en": "Introduce sushir instrument flute and rhythm instrument khaijhadi.",
+          "question_np": "सुषिर बाजा बाँसुरी र ताल बाजा खैँजडीको परिचय दिनुहोस्।",
+          "answer_en": "Flute (Sushir): Wind instrument made of bamboo with 6-7 finger holes, played by blowing air. Khaijhadi (Taal): Traditional folk rhythm instrument made of a wooden ring covered with hide, played with fingers.",
+          "answer_np": "बाँसुरी: बाँसबाट बनेको हावा फुकेर बजाइने ६/७ वटा प्वाल भएको सुर बाजा। खैँजडी: काठको गोलो घेरामा छाला मढिएको, भजनमा औँलाले हानेर बजाइने मौलिक ताल बाजा।"
+        },
+        {
+          "question_number": "3.f",
+          "type": "qa",
+          "question_en": "Make a list of melodic instruments and rhythm instruments that are played at your local level and explain the techniques of playing them.",
+          "question_np": "स्थानीयस्तरमा बजाइने सुर बाजा र ताल बाजाको सूची बनाउनुहोस् र बजाउने तरिका स्पष्ट पार्नुहोस्।",
+          "answer_en": "Melodic instruments: Flute (blowing air), Sarangi (bowing string), Harmonium (pressing keys). Rhythm instruments: Madal (striking heads with hands), Khaijhadi (tapping hide), Damphu (striking frame).",
+          "answer_np": "सुर बाजाहरू: बाँसुरी (फुकेर), सारङ्गी (रेतेर), हार्मो नियम (किबोर्ड थिचेर)। ताल बाजाहरू: मादल (हातले हानेर), खैँजडी (औँलाले बजाएर), डम्फू।"
+        }
+      ]
+    },
+    {
+      "chapter_number": 13,
+      "chapter_title_en": "Dance and Acting",
+      "chapter_title_np": "नृत्य र अभिनय",
+      "exercises": [
+        {
+          "question_number": "1.A",
+          "type": "mcq",
+          "question_en": "What is the name of the art of expressing through the movement of body parts (anga, upanga and pratyanga)?",
+          "question_np": "अङ्ग, उपाङ्ग र प्रत्यङ्गको सञ्चालनबाट अभिव्यक्ति दिने कलालाई के भनिन्छ?",
+          "options_en": [
+            "(a) Posture (mudra)",
+            "(b) Acting",
+            "(c) Drama",
+            "(d) Dance"
+          ],
+          "options_np": [
+            "(क) मुद्रा",
+            "(ख) अभिनय",
+            "(ग) नाटक",
+            "(घ) नृत्य"
+          ],
+          "answer_en": "(b) Acting",
+          "answer_np": "(ख) अभिनय"
+        },
+        {
+          "question_number": "1.B",
+          "type": "mcq",
+          "question_en": "Which dance is performed with prescribed music and body posture within the limits of certain rules and discipline?",
+          "question_np": "निश्चित नियम र अनुशासनको सीमाभित्र रहेर प्रस्तुत गरिने नृत्य कुन हो?",
+          "options_en": [
+            "(a) Modern dance",
+            "(b) Classical dance",
+            "(c) Folk dance",
+            "(d) North modern dance"
+          ],
+          "options_np": [
+            "(क) आधुनिक नृत्य",
+            "(ख) शास्त्रीय नृत्य",
+            "(ग) लोकनृत्य",
+            "(घ) उत्तर आधुनिक नृत्य"
+          ],
+          "answer_en": "(b) Classical dance",
+          "answer_np": "(ख) शास्त्रीय नृत्य"
+        },
+        {
+          "question_number": "1.C",
+          "type": "mcq",
+          "question_en": "Which one of the following is an example of upanga?",
+          "question_np": "देहायका मध्ये उपाङ्गको उदाहरण कुन हो?",
+          "options_en": [
+            "(a) Thighs",
+            "(b) Chest",
+            "(c) Stomach",
+            "(d) Eyebrows"
+          ],
+          "options_np": [
+            "(क) तिघ्रा",
+            "(ख) छाती",
+            "(ग) आमाशय",
+            "(घ) भौं"
+          ],
+          "answer_en": "(d) Eyebrows",
+          "answer_np": "(घ) भौं"
+        },
+        {
+          "question_number": "1.D",
+          "type": "mcq",
+          "question_en": "Which one of the following is an example of pratyanga?",
+          "question_np": "देहायका मध्ये प्रत्यङ्गको उदाहरण कुन हो?",
+          "options_en": [
+            "(a) Lips",
+            "(b) Nose",
+            "(c) Stomach",
+            "(d) Eyebrows"
+          ],
+          "options_np": [
+            "(क) ओठ",
+            "(ख) नाक",
+            "(ग) पेट",
+            "(घ) भौं"
+          ],
+          "answer_en": "(b) Nose / (a) Lips",
+          "answer_np": "(ख) नाक / (क) ओठ"
+        },
+        {
+          "question_number": "1.E",
+          "type": "mcq",
+          "question_en": "Which one is the factor of imitating the meaning of story as it is?",
+          "question_np": "कथाको भाव जस्ताको तस्तै अनुकरण गर्ने माध्यम कुन हो?",
+          "options_en": [
+            "(a) Acting",
+            "(b) Dance",
+            "(c) Playing an instruments",
+            "(d) Drama"
+          ],
+          "options_np": [
+            "(क) अभिनय",
+            "(ख) नृत्य",
+            "(ग) वादन",
+            "(घ) नाटक"
+          ],
+          "answer_en": "(a) Acting",
+          "answer_np": "(क) अभिनय"
+        },
+        {
+          "question_number": "2.A",
+          "type": "qa",
+          "question_en": "What is dance? Briefly describe the types of dance.",
+          "question_np": "नृत्य भनेको के हो? नृत्यका प्रकारहरूको संक्षिप्त वर्णन गर्नुहोस्।",
+          "answer_en": "Dance is the rhythmic movement of body limbs matching tone, melody, and beat. Types: 1. Folk Dance (Traditional culture-based, e.g. Maruni). 2. Classical Dance (Scripture and rule-bound, e.g. Charya dance). 3. Modern Dance (Contemporary free-style dance).",
+          "answer_np": "सङ्गीत र लयका तालमा शरीरका अङ्गहरू सञ्चालन गर्ने कलालाई नृत्य भनिन्छ। प्रकार: १. लोकनृत्य (संस्कृतिमा आधारित, मरुनी)। २. शास्त्रीय नृत्य (शास्त्र र नियमबद्ध, चर्या नृत्य)। ३. आधुनिक नृत्य (समसामयिक खुला शैली)।"
+        },
+        {
+          "question_number": "2.B",
+          "type": "qa",
+          "question_en": "Explain the difference between folk dance and modern dance with examples.",
+          "question_np": "लोकनृत्य र आधुनिक नृत्यबीचको फरक उदाहरणसहित स्पष्ट पार्नुहोस्।",
+          "answer_en": "Folk dance is rooted in traditional ethnic customs, attire, and local music (e.g. Tamang Selo, Deuda). Modern dance is flexible, incorporates global styles, and adapts to current trends (e.g. Lyrical Contemporary).",
+          "answer_np": "लोकनृत्य: परम्परागत रीतिका लोकसंस्कृतिमा आधारित हुन्छ (जस्तै: तामाङ सेलो, देउडा)। आधुनिक नृत्य: नयाँ शैली र सङ्गीत अनुसार प्रस्तुत गरिन्छ (जस्तै: हिपहप)।"
+        },
+        {
+          "question_number": "2.C",
+          "type": "qa",
+          "question_en": "What is classical dance? Describe with examples.",
+          "question_np": "शास्त्रीय नृत्य भनेको के हो? उदाहरणसहित वर्णन गर्नुहोस्।",
+          "answer_en": "Classical dance is a traditional dance form performed strictly following prescribed mudras, rules, music, and postures defined in ancient scriptures. Examples: Charya Dance, Bhairav Dance.",
+          "answer_np": "प्राचीन शास्त्र, निश्चित नियम, मुद्रा र सङ्गीतको सीमाभित्र रहेर प्रस्तुत गरिने अनुशासित नृत्यलाई शास्त्रीय नृत्य भनिन्छ। उदाहरण: चर्या नृत्य, भैरव नृत्य।"
+        },
+        {
+          "question_number": "2.D",
+          "type": "qa",
+          "question_en": "Explain anga, upanga and pratyanga with examples.",
+          "question_np": "अङ्ग, उपाङ्ग र प्रत्यङ्ग उदाहरणसहित स्पष्ट पार्नुहोस्।",
+          "answer_en": "Anga: Major body limbs (Head, Chest, Hands, Legs). Pratyanga: Connecting parts (Neck, Shoulders, Back, Stomach). Upanga: Minor facial features (Eyes, Eyebrows, Nose, Lips, Chin).",
+          "answer_np": "अङ्ग: मुख्य अङ्गहरू (टाउको, छाती, हात, खुट्टा)। प्रत्यङ्ग: जोड्ने अङ्गहरू (गर्दन, काँध, ढाड, पेट)। उपाङ्ग: साना अनुहारका अङ्ग (आँखा, भौं, नाक, ओठ)।"
+        },
+        {
+          "question_number": "2.E",
+          "type": "qa",
+          "question_en": "What are gestures and postures? Write down their importance in dance.",
+          "question_np": "मुद्रा र भावभङ्गी भनेको के हो? नृत्यमा यिनको महत्त्व लेख्नुहोस्।",
+          "answer_en": "Gestures (Mudras) are symbolic hand formations and postures are body stances used to depict feelings and objects. Importance: 1. Express story meanings non-verbally. 2. Enhance grace and beauty of dance.",
+          "answer_np": "मुद्रा र भावभङ्गी भन्नाले हातका औँला र शरीरका अङ्गको साङ्केतिक स्थिति हो। महत्त्व: १. शब्दबिना कथाको अर्थ बुझाउन। २. नृत्यलाई सुन्दर र प्रभावकारी बनाउन।"
+        },
+        {
+          "question_number": "2.F",
+          "type": "qa",
+          "question_en": "Introduce the kauda dance.",
+          "question_np": "कौडा नृत्यको परिचय दिनुहोस्।",
+          "answer_en": "Kauda dance is a popular traditional folk dance of Magar and Gurung communities in western Nepal (Syangja, Tanahun), performed gracefully by women while men play drums and sing love songs.",
+          "answer_np": "कौडा नृत्य मगर र गुरुङ समुदायको (स्याङ्जा, तनहुँ आदि) प्रसिद्ध लोकनृत्य हो। यो गीतको तालमा ढोलक बजाउँदै तरुणीहरूले प्रस्तुत गर्छन्।"
+        },
+        {
+          "question_number": "2.G",
+          "type": "qa",
+          "question_en": "Introduce and clarify importance of acting with adornment and costumes with examples.",
+          "question_np": "आहार्य अभिनयको परिचय दिई यसको महत्त्व स्पष्ट पार्नुहोस्।",
+          "answer_en": "Acting with adornment (Aharya Abhinaya) is portraying a role using authentic costumes, jewelry, makeup, and props suitable for the character. Importance: Instantly communicates character's identity, age, and culture to audience.",
+          "answer_np": "चरित्र अनुसारको पोसाक, श्रृंगार र गहना पहिरिएर गरिने अभिनयलाई आहार्य अभिनय भनिन्छ। महत्त्व: यसले दर्शकलाई पात्रको जात, उमेर र संस्कृति तुरुन्तै बुझाउँछ।"
+        },
+        {
+          "question_number": "2.H",
+          "type": "qa",
+          "question_en": "Dance and acting develops a person's creativity. Explain this statement logically.",
+          "question_np": "\"नृत्य र अभिनयले मानिसको सिर्जनशीलता बढाउँछ\"। यो भनाइको तार्किक व्याख्या गर्नुहोस्।",
+          "answer_en": "Dance and acting require imagination, body coordination, emotional expression, and innovative thinking to portray stories. They encourage individuals to think uniquely and build confidence, thereby enhancing creativity.",
+          "answer_np": "नृत्य र अभिनयले कल्पनाशीलता, भावना प्रस्फुटन र नयाँ सोचको विकास गराउँछ। यसले मानिसलाई निर्धक भएर आफ्ना विचार प्रस्तुत गर्न सिकाउने हुनाले सिर्जनशीलता बढाउँछ।"
+        },
+        {
+          "question_number": "2.I",
+          "type": "qa",
+          "question_en": "What is local dance? Describe with examples.",
+          "question_np": "स्थानीय नृत्य भनेको के हो? उदाहरणसहित वर्णन गर्नुहोस्।",
+          "answer_en": "Local dance is a traditional folk dance specific to a particular geographical region or community, reflecting local lifestyle and festivals. Examples: Sakela (Kirat), Hudkeli (Far-west), Sorathi (Gandaki).",
+          "answer_np": "निश्चित भूगोल वा समुदायका मानिसहरूले आफ्नो चाडपर्वमा नाच्ने मौलिक नृत्यलाई स्थानीय नृत्य भनिन्छ। उदाहरण: साकेला (किरात), हुड्केली (सुदूरपश्चिम)।"
+        },
+        {
+          "question_number": "2.J",
+          "type": "qa",
+          "question_en": "Mention the importance of local dance.",
+          "question_np": "स्थानीय नृत्यको महत्त्व उल्लेख गर्नुहोस्।",
+          "answer_en": "1. Preserves local indigenous culture and traditions. 2. Promotes social harmony and togetherness. 3. Enhances local cultural tourism.",
+          "answer_np": "१. स्थानीय मौलिक संस्कृति र परम्पराको जगेर्ना गर्छ। २. सामाजिक सद्भाव र एकता कायम राख्छ। ३. सांस्कृतिक पर्यटन प्रवर्द्धन गर्छ।"
+        }
+      ]
+    }
+  ]
+}
