@@ -14,7 +14,11 @@ function answerParagraph(value) {
   return value ? "<p>" + escapeExerciseHtml(value).replace(/\n/g, "<br>") + "</p>" : "<p>—</p>";
 }
 
-const EXERCISE_DATA_PROMISE = fetch("data/exercise-solutions.json")
+const APP_SCRIPT_URL = document.currentScript && document.currentScript.src
+  ? document.currentScript.src
+  : window.location.href;
+const EXERCISE_DATA_URL = new URL("../data/exercise-solutions.json", APP_SCRIPT_URL).toString();
+const EXERCISE_DATA_PROMISE = fetch(EXERCISE_DATA_URL, { cache: "no-store" })
   .then((response) => {
     if (!response.ok) throw new Error("Exercise JSON could not be loaded (" + response.status + ").");
     return response.json();
@@ -810,8 +814,14 @@ const EXERCISE_DATA_PROMISE = fetch("data/exercise-solutions.json")
       try {
         await EXERCISE_DATA_PROMISE;
       } catch (error) {
+        console.error("Grade 7 exercise data failed to load:", error);
+        const message = "Unable to load exercise data: " + error.message;
+        const summary = document.getElementById("dataset-summary");
+        if (summary) summary.textContent = message;
+        const total = document.getElementById("metric-total");
+        if (total) total.textContent = "Unavailable";
         const target = document.getElementById("study-container");
-        if (target) target.innerHTML = '<section class="load-error" role="alert"><strong>Exercise content could not be loaded.</strong><p>' + escapeExerciseHtml(error.message) + '</p><button class="btn btn-primary" type="button" onclick="window.location.reload()">Reload page</button></section>';
+        if (target) target.innerHTML = '<section class="load-error" role="alert"><strong>Exercise content could not be loaded.</strong><p>' + escapeExerciseHtml(error.message) + '</p><p>Check that data/exercise-solutions.json is published with this site, then reload.</p><button class="btn btn-primary" type="button" onclick="window.location.reload()">Reload page</button></section>';
         return;
       }
       await loadPersistedState();
