@@ -582,7 +582,7 @@ const EXERCISE_DATA_PROMISE = fetch("data/exercise-solutions.json")
         html += '<div class="matching-prompt"><div><strong>' + (language === "en" ? "Column A" : "समूह क") + '</strong><ol>' +
           ex.pairs.map((pair) => '<li>' + escapeExerciseHtml(pair[leftKey]) + '</li>').join("") +
           '</ol></div><div><strong>' + (language === "en" ? "Column B" : "समूह ख") + '</strong><ol>' +
-          ex.pairs.map((pair) => '<li>' + escapeExerciseHtml(pair[rightKey]) + '</li>').join("") +
+          ex.pairs.slice().reverse().map((pair) => '<li>' + escapeExerciseHtml(pair[rightKey]) + '</li>').join("") +
           '</ol></div></div>';
       }
       return html;
