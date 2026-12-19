@@ -74,6 +74,17 @@ const EXERCISE_DATA_PROMISE = fetch("data/exercise-solutions.json")
       })
     ]));
     TOTAL_EXERCISES = Object.values(EXERCISES_BY_CHAPTER).reduce((sum, items) => sum + items.length, 0);
+    const chapterCount = source.chapters.length;
+    const summary = document.getElementById("dataset-summary");
+    if (summary) summary.textContent = chapterCount + " units · " + TOTAL_EXERCISES + " exercises · English and नेपाली";
+    const chapterMetric = document.getElementById("metric-chapters");
+    if (chapterMetric) chapterMetric.textContent = chapterCount + " Chapters";
+    const exerciseMetric = document.getElementById("metric-total");
+    if (exerciseMetric) exerciseMetric.textContent = TOTAL_EXERCISES + " Exercises";
+    const railChapterCount = document.getElementById("rail-chapter-count");
+    if (railChapterCount) railChapterCount.textContent = "Contents · " + chapterCount + " units";
+    const railTotal = document.getElementById("rail-total-pill");
+    if (railTotal) railTotal.textContent = "0/" + TOTAL_EXERCISES;
     DATA_READY = true;
   });
 
