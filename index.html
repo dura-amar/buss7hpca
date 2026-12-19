@@ -1215,6 +1215,113 @@
       .bilingual-grid.is-split { grid-template-columns: 1fr; }
     }
 
+
+    /* Question rhythm: one predictable spacing system across every exercise */
+    .exercises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .exercise-card-wrap {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .exercise-card,
+    .exercise-card * {
+      box-sizing: border-box;
+    }
+    .exercise-card {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 1.35rem 0 1.5rem;
+      gap: 1rem;
+    }
+    .exercise-header {
+      width: 100%;
+      margin: 0;
+      padding: 0 0 .75rem;
+      align-items: flex-start;
+    }
+    .exercise-meta, .exercise-actions { min-width: 0; }
+    .bilingual-grid {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .bilingual-grid > div,
+    .answer-content {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .bilingual-grid.is-split .lang-col-ne {
+      margin: 0;
+      padding: 0 0 0 1.25rem;
+      border-left: 1px solid var(--outline-variant);
+    }
+    .question-text {
+      margin: .2rem 0 0;
+      padding: 0;
+      overflow-wrap: anywhere;
+    }
+    .lang-badge {
+      display: block;
+      margin: 0 0 .45rem;
+      padding: 0;
+    }
+    .solution-box {
+      width: 100%;
+      min-width: 0;
+      margin: .15rem 0 0;
+      padding: .9rem 0 0;
+      gap: .65rem;
+    }
+    .solution-bar {
+      width: 100%;
+      margin: 0;
+      padding: 0 0 .35rem;
+    }
+    .answer-content {
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+    .answer-content p { margin: 0 0 .65rem; }
+    .answer-content ul, .answer-content ol {
+      margin: .35rem 0 .65rem;
+      padding-left: 1.5rem;
+    }
+    .answer-content li { margin: 0 0 .35rem; }
+    .chapter-section { min-width: 0; }
+    .chapter-banner { margin-bottom: 1.15rem; }
+    .chapter-pager { margin-top: 1.5rem; }
+    :root {
+      --font-nepali: 'Kalimati', Kalimati, 'Noto Sans Devanagari', sans-serif;
+    }
+    .ne-text, [lang="ne"] {
+      font-family: 'Kalimati', Kalimati, 'Noto Sans Devanagari', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.85;
+    }
+    @media (max-width: 700px) {
+      .exercise-card { padding: 1rem 0 1.15rem; gap: .85rem; }
+      .exercise-header { flex-direction: column; align-items: stretch; }
+      .exercise-actions { justify-content: flex-start; }
+      .bilingual-grid.is-split { grid-template-columns: 1fr; gap: 1rem; }
+      .bilingual-grid.is-split .lang-col-ne {
+        border-left: 0;
+        border-top: 1px solid var(--outline-variant);
+        padding: .85rem 0 0;
+      }
+      .solution-box { padding-top: .75rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1230,7 +1337,7 @@
             <i data-lucide="book-open" aria-hidden="true"></i>
             <span>CLASS 7 · HEALTH, PHYSICAL & CREATIVE ARTS</span>
           </div>
-          <h1 class="title">Health, Physical &amp; Creative Arts</h1>
+          <h1 class="title" id="page-title" lang="en">Health, Physical &amp; Creative Arts</h1>
           <p class="lede">
             13 units · 78 exercises · English and नेपाली
           </p>
