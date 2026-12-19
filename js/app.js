@@ -11,7 +11,45 @@ function escapeExerciseHtml(value) {
 }
 
 function answerParagraph(value) {
-  return value ? "<p>" + escapeExerciseHtml(value).replace(/\n/g, "<br>") + "</p>" : "<p>—</p>";
+  if (!value) return "<p>—</p>";
+  const source = String(value).trim();
+  const markerPattern = /(^|\\s)([1-9]|[०-९]|[a-z]|[क-ह])[.)]\\s+/gim;
+  const markers = [...source.matchAll(markerPattern)].map((match) => ({
+    label: match[2],
+    index: match.index + match[1].length,
+    contentStart: match.index + match[0].length
+  }));
+  const isSequential = (labels, expected) =>
+    labels.length >= 2 && labels.every((label, index) => label.toLowerCase() === expected[index]);
+  const numericLabels = markers.map((item) => item.label);
+  const latinOrder = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
+  const nepaliOrder = ["क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ"];
+  const digitOrder = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  const nepaliDigitOrder = ["१", "२", "३", "४", "५", "६", "७", "८", "९"];
+  const labels = numericLabels.map((label) => label.toLowerCase());
+  const isNumbered = isSequential(labels, digitOrder) || isSequential(labels, nepaliDigitOrder);
+  const isLettered = isSequential(labels, latinOrder) || isSequential(numericLabels, nepaliOrder);
+  if (!isNumbered && !isLettered) {
+    return "<p>" + escapeExerciseHtml(source).replace(/\\n/g, "<br>") + "</p>";
+  }
+  const intro = source.slice(0, markers[0].index).trim();
+  const items = markers.map((marker, index) => {
+    const end = index + 1 < markers.length ? markers[index + 1].index : source.length;
+    return { label: marker.label, text: source.slice(marker.contentStart, end).trim() };
+  }).filter((item) => item.text);
+  if (items.length < 2) {
+    return "<p>" + escapeExerciseHtml(source).replace(/\\n/g, "<br>") + "</p>";
+  }
+  const listItems = items.map((item) => {
+    const label = isLettered && !/^[a-z]$/i.test(item.label)
+      ? '<span class="solution-list-label">' + escapeExerciseHtml(item.label) + '.</span> '
+      : "";
+    return "<li>" + label + escapeExerciseHtml(item.text).replace(/\\n/g, "<br>") + "</li>";
+  }).join("");
+  const listTag = isNumbered || (isLettered && /^[a-z]$/i.test(items[0].label)) ? "ol" : "ul";
+  const listType = isLettered && listTag === "ol" ? ' type="a"' : "";
+  return (intro ? "<p>" + escapeExerciseHtml(intro) + "</p>" : "") +
+    "<" + listTag + ' class="solution-answer-list"' + listType + ">" + listItems + "</" + listTag + ">";
 }
 
 const APP_SCRIPT_URL = document.currentScript && document.currentScript.src
