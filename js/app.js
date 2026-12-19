@@ -488,10 +488,10 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
 
     function formatQuestionText(question, language) {
       // Split clearly structured textbook prompts into one subquestion per line.
-      const isStructured = /fill in the blanks|true\\s*\\/\\s*false|state\\s+true\\s+or\\s+false|choose the correct|match the following|खाली ठाउँ भर्नुहोस्|ठिक वा बेठिक|सही वा गलत|मिलाउनुहोस्/i.test(question);
+      const isStructured = /fill in the blanks|true\s*\/\s*false|state\s+true\s+or\s+false|choose the correct|match the following|खाली ठाउँ भर्नुहोस्|ठिक वा बेठिक|सही वा गलत|मिलाउनुहोस्/i.test(question);
       if (!isStructured) return question;
 
-      const markerPattern = /\\(([a-z]|[क-ह])\\)\\s*/gi;
+      const markerPattern = /\(([a-z]|[क-ह])\)\s*/gi;
       const markers = [...question.matchAll(markerPattern)];
       if (markers.length < 2) return question;
 
