@@ -730,6 +730,15 @@
       line-height: 1.55;
     }
 
+    .exercise-options { margin: .65rem 0 0; padding-left: 1.5rem; display: grid; gap: .3rem; }
+    .matching-prompt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: .75rem; }
+    .matching-prompt > div { background: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: .75rem 1rem; }
+    .matching-prompt ol { margin: .4rem 0 0; padding-left: 1.4rem; }
+    .matching-prompt li { padding: .15rem 0; }
+    .answer-match-table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+    .answer-match-table td { padding: .5rem .65rem; border-bottom: 1px solid var(--outline-variant); text-align: left; }
+    @media (max-width: 560px) { .matching-prompt { grid-template-columns: 1fr; } }
+
     /* Exercise Cards */
     .exercises-list {
       display: flex;
@@ -1419,7 +1428,7 @@
 
         <div class="status-card" data-status="ok">
           <span class="metric-label">Reviewed</span>
-          <span class="metric-value" id="metric-reviewed">0 / 78 Reviewed</span>
+          <span class="metric-value" id="metric-reviewed">0 / 125 Reviewed</span>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-range-band" title="Target mastery range (70–100%)"></div>
             <div class="progress-fill" id="progress-fill-bar"></div>
@@ -1465,10 +1474,11 @@
             <label class="field-label" for="type-filter">Question format</label>
             <select id="type-filter" class="select-input" onchange="handleTypeChange(this.value)">
               <option value="all">All Question Types</option>
-              <option value="Objective">Objective / Quick Check</option>
-              <option value="Short Answer">Short Answer</option>
-              <option value="Descriptive">Descriptive / Long</option>
-              <option value="Activity">Practical Activity</option>
+              <option value="mcq">Multiple Choice</option>
+              <option value="true_false">True / False</option>
+              <option value="fill_blanks">Fill in the Blanks</option>
+              <option value="match">Matching</option>
+              <option value="qa">Question / Answer</option>
             </select>
           </div>
 
@@ -1556,7 +1566,7 @@
   <api-shim></api-shim>
 
   <script src="data/chapters.js"></script>
-  <script src="data/exercises.js"></script>
+
   <script src="js/app.js"></script>
 </body>
 </html>
