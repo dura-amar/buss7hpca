@@ -13,7 +13,7 @@ function escapeExerciseHtml(value) {
 function answerParagraph(value) {
   if (!value) return "<p>—</p>";
   const source = String(value).trim();
-  const markerPattern = /(^|\\s)([1-9]|[०-९]|[a-z]|[क-ह])[.)]\\s+/gim;
+  const markerPattern = /(^|\s)([1-9]|[०-९]|[a-z]|[क-ह])[.)]\s+/gim;
   const markers = [...source.matchAll(markerPattern)].map((match) => ({
     label: match[2],
     index: match.index + match[1].length,
@@ -30,7 +30,7 @@ function answerParagraph(value) {
   const isNumbered = isSequential(labels, digitOrder) || isSequential(labels, nepaliDigitOrder);
   const isLettered = isSequential(labels, latinOrder) || isSequential(numericLabels, nepaliOrder);
   if (!isNumbered && !isLettered) {
-    return "<p>" + escapeExerciseHtml(source).replace(/\\n/g, "<br>") + "</p>";
+    return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
   const intro = source.slice(0, markers[0].index).trim();
   const items = markers.map((marker, index) => {
@@ -38,13 +38,13 @@ function answerParagraph(value) {
     return { label: marker.label, text: source.slice(marker.contentStart, end).trim() };
   }).filter((item) => item.text);
   if (items.length < 2) {
-    return "<p>" + escapeExerciseHtml(source).replace(/\\n/g, "<br>") + "</p>";
+    return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
   const listItems = items.map((item) => {
     const label = isLettered && !/^[a-z]$/i.test(item.label)
       ? '<span class="solution-list-label">' + escapeExerciseHtml(item.label) + '.</span> '
       : "";
-    return "<li>" + label + escapeExerciseHtml(item.text).replace(/\\n/g, "<br>") + "</li>";
+    return "<li>" + label + escapeExerciseHtml(item.text).replace(/\n/g, "<br>") + "</li>";
   }).join("");
   const listTag = isNumbered || (isLettered && /^[a-z]$/i.test(items[0].label)) ? "ol" : "ul";
   const listType = isLettered && listTag === "ol" ? ' type="a"' : "";
