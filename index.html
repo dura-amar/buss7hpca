@@ -1055,6 +1055,273 @@
     .fill-blank-list { margin: .25rem 0 0; padding-left: 1.65rem; display: grid; gap: .45rem; }
     .fill-blank-list li { padding-left: .2rem; line-height: 1.65; }
     .fill-blank-label { font-weight: 650; margin-right: .2rem; }
+
+    /* Editorial study interface: paper, ink, and restrained forest accent */
+    :root {
+      color-scheme: light;
+      --background: #FAF9F6;
+      --surface-container-low: #F3F1EB;
+      --surface-container: #ECE9E1;
+      --surface-container-high: #E4E0D6;
+      --on-surface: #1C1B18;
+      --on-surface-variant: #68665F;
+      --outline: #B9B5AA;
+      --outline-variant: #DDD9CF;
+      --primary: #315C48;
+      --on-primary: #FAF9F6;
+      --primary-container: #E7EDE7;
+      --on-primary-container: #244735;
+      --secondary: #315C48;
+      --tertiary: #315C48;
+      --data-1: #315C48;
+      --data-2: #8B5B43;
+      --data-3: #68665F;
+      --data-4: #315C48;
+      --font-headline: Georgia, 'Noto Serif Devanagari', serif;
+      --font-body: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', sans-serif;
+      --font-label: 'Atkinson Hyperlegible', 'Noto Sans Devanagari', sans-serif;
+      --rounded: 2px;
+      --rounded-lg: 2px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: none;
+      --top-bar: 3px solid var(--primary);
+    }
+    html, body { background: var(--background); color: var(--on-surface); }
+    .page { background: var(--background); border-top: var(--top-bar); }
+    .page-grid { max-width: 1440px; padding: clamp(1rem, 3vw, 2.75rem); gap: 1.4rem; }
+    .site-header {
+      background: transparent; border: 0; border-bottom: 1px solid var(--outline);
+      border-radius: 0; box-shadow: none; padding: 0 0 1.5rem; gap: 1.25rem;
+      align-items: end;
+    }
+    .header-copy { flex: 1 1 620px; }
+    .kicker {
+      background: transparent; color: var(--primary); padding: 0; margin: 0 0 .65rem;
+      border-radius: 0; letter-spacing: .11em; font-size: .7rem;
+    }
+    .kicker svg { display: none; }
+    .title {
+      font-family: var(--font-headline); font-weight: 500; letter-spacing: -.035em;
+      font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.04; max-width: 17ch;
+    }
+    .lede { color: var(--on-surface-variant); max-width: 55ch; font-size: .98rem; margin-top: .8rem; }
+    .header-actions { align-self: end; }
+    .btn { border-radius: 2px; box-shadow: none; }
+    .btn-primary { background: var(--primary); }
+    .btn-secondary, .btn-ghost, .btn-danger-ghost {
+      background: transparent; border-color: var(--outline); color: var(--on-surface);
+    }
+    .btn-primary:hover { background: #244735; }
+    .metrics-grid {
+      display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--outline-variant);
+      padding: .25rem 0 1rem;
+    }
+    .status-card {
+      flex: 1 1 140px; min-width: 0; min-height: 0; display: grid;
+      grid-template-columns: 1fr; gap: .15rem; justify-content: start;
+      padding: .2rem 1.1rem .2rem 0; margin-right: 1.1rem;
+      border: 0; border-radius: 0; border-right: 1px solid var(--outline-variant);
+      background: transparent; box-shadow: none;
+    }
+    .status-card:last-child { border-right: 0; }
+    .metric-label { color: var(--on-surface-variant); font-size: .68rem; letter-spacing: .1em; }
+    .metric-value { font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; }
+    .metric-caption { font-size: .78rem; color: var(--on-surface-variant); }
+    .progress-track { height: 3px; border-radius: 0; margin: .35rem 0; background: var(--surface-container-high); }
+    .progress-fill { border-radius: 0; background: var(--primary); }
+    .progress-range-band { display: none; }
+    .controls-panel {
+      background: transparent; border: 0; border-bottom: 1px solid var(--outline-variant);
+      border-radius: 0; padding: .2rem 0 1rem; box-shadow: none;
+    }
+    .controls-row {
+      grid-template-columns: minmax(260px, 2fr) minmax(170px, 1fr) minmax(160px, 1fr) auto;
+      gap: .8rem; align-items: end;
+    }
+    .field-label { color: var(--on-surface-variant); font-size: .68rem; letter-spacing: .08em; }
+    .text-input, .select-input {
+      border: 1px solid var(--outline); border-radius: 2px; background: transparent;
+      box-shadow: none; min-height: 42px;
+    }
+    .input-icon { width: 16px; height: 16px; }
+    .segmented-group { background: transparent; border: 1px solid var(--outline-variant); border-radius: 2px; }
+    .seg-btn { border-radius: 1px; }
+    .mobile-chapter-bar, .sidebar-toggle-row { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+    .sidebar-toggle-row { margin: 0; }
+    .sidebar-toggle { border-radius: 2px; box-shadow: none; background: transparent; }
+    .workspace-grid { grid-template-columns: 224px minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
+    .chapter-rail {
+      background: transparent; border: 0; border-right: 1px solid var(--outline-variant);
+      border-radius: 0; box-shadow: none; padding: 0 1rem 0 0;
+      top: 1rem; max-height: calc(100vh - 2rem);
+    }
+    .rail-heading {
+      font-family: var(--font-headline); font-size: 1.25rem; font-weight: 500;
+      border-bottom: 1px solid var(--outline); padding-bottom: .8rem;
+    }
+    .strand-group-label { color: var(--primary); padding-left: 0; letter-spacing: .09em; }
+    .chapter-nav-btn { border-radius: 2px; padding: .45rem .25rem; gap: .5rem; }
+    .chapter-nav-btn[aria-current="true"] { background: var(--primary-container); border-color: transparent; }
+    .ch-num-badge { background: transparent; border-radius: 0; color: var(--on-surface-variant); }
+    .ch-progress-pill { background: transparent; border-radius: 0; color: var(--on-surface-variant); padding: 0; }
+    .ch-nav-en { font-weight: 600; }
+    .study-main { gap: 1.4rem; }
+    .chapter-banner {
+      background: transparent; color: var(--on-surface); border: 0;
+      border-bottom: 1px solid var(--outline); border-left: 3px solid var(--primary);
+      border-radius: 0; box-shadow: none; padding: .2rem 0 1.25rem 1.1rem;
+    }
+    .chapter-banner .chip { background: transparent; border: 0; color: var(--on-surface-variant); padding: 0; }
+    .chapter-title {
+      color: var(--on-surface); font-family: var(--font-headline); font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 500; letter-spacing: -.025em;
+    }
+    .chapter-title-ne { color: var(--on-surface-variant); }
+    .chapter-takeaway { background: var(--surface-container-low); border: 0; border-left: 2px solid var(--outline); border-radius: 0; padding: .75rem 1rem; }
+    .takeaway-heading { color: var(--primary); font-size: .68rem; letter-spacing: .09em; }
+    .exercise-card-wrap { margin: 0; }
+    .exercise-card {
+      background: transparent; border: 0; border-bottom: 1px solid var(--outline-variant);
+      border-radius: 0; box-shadow: none; padding: 1.25rem 0;
+    }
+    .exercise-header { border: 0; padding: 0 0 .65rem; }
+    .q-number { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .chip { border-radius: 2px; }
+    .bilingual-grid { gap: 1.5rem; }
+    .question-text { font-size: 1.02rem; line-height: 1.75; }
+    .solution-box {
+      background: transparent; border: 0; border-top: 1px solid var(--outline-variant);
+      border-radius: 0; box-shadow: none; padding: .9rem 0 0; margin-top: .8rem;
+    }
+    .solution-bar { border: 0; padding: 0 0 .45rem; }
+    .solution-label { color: var(--primary); font-size: .72rem; letter-spacing: .08em; }
+    .answer-content { line-height: 1.8; }
+    .chapter-pager { border-top: 1px solid var(--outline); padding-top: 1rem; }
+    .site-footer { border-top: 1px solid var(--outline); border-radius: 0; box-shadow: none; color: var(--on-surface-variant); padding-top: 1rem; }
+    .empty-state, .load-error { background: transparent; border: 1px solid var(--outline-variant); border-radius: 0; box-shadow: none; padding: 2rem; }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .chapter-rail { display: none; }
+      .controls-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: 1rem; gap: 1rem; }
+      .site-header { align-items: start; }
+      .header-actions { width: 100%; }
+      .header-actions .btn { flex: 1; }
+      .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; row-gap: .8rem; }
+      .status-card { border-right: 0; border-bottom: 1px solid var(--outline-variant); margin: 0; padding: .35rem .5rem .65rem 0; }
+      .controls-row { grid-template-columns: 1fr; }
+      .bilingual-grid.is-split { grid-template-columns: 1fr; }
+    }
+
+
+    /* Question rhythm: one predictable spacing system across every exercise */
+    .exercises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .exercise-card-wrap {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .exercise-card,
+    .exercise-card * {
+      box-sizing: border-box;
+    }
+    .exercise-card {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 1.35rem 0 1.5rem;
+      gap: 1rem;
+    }
+    .exercise-header {
+      width: 100%;
+      margin: 0;
+      padding: 0 0 .75rem;
+      align-items: flex-start;
+    }
+    .exercise-meta, .exercise-actions { min-width: 0; }
+    .bilingual-grid {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .bilingual-grid > div,
+    .answer-content {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .bilingual-grid.is-split .lang-col-ne {
+      margin: 0;
+      padding: 0 0 0 1.25rem;
+      border-left: 1px solid var(--outline-variant);
+    }
+    .question-text {
+      margin: .2rem 0 0;
+      padding: 0;
+      overflow-wrap: anywhere;
+    }
+    .lang-badge {
+      display: block;
+      margin: 0 0 .45rem;
+      padding: 0;
+    }
+    .solution-box {
+      width: 100%;
+      min-width: 0;
+      margin: .15rem 0 0;
+      padding: .9rem 0 0;
+      gap: .65rem;
+    }
+    .solution-bar {
+      width: 100%;
+      margin: 0;
+      padding: 0 0 .35rem;
+    }
+    .answer-content {
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+    .answer-content p { margin: 0 0 .65rem; }
+    .answer-content ul, .answer-content ol {
+      margin: .35rem 0 .65rem;
+      padding-left: 1.5rem;
+    }
+    .answer-content li { margin: 0 0 .35rem; }
+    .chapter-section { min-width: 0; }
+    .chapter-banner { margin-bottom: 1.15rem; }
+    .chapter-pager { margin-top: 1.5rem; }
+    :root {
+      --font-nepali: 'Kalimati', Kalimati, 'Noto Sans Devanagari', sans-serif;
+    }
+    .ne-text, [lang="ne"] {
+      font-family: 'Kalimati', Kalimati, 'Noto Sans Devanagari', sans-serif;
+      letter-spacing: 0;
+      line-height: 1.85;
+    }
+    @media (max-width: 700px) {
+      .exercise-card { padding: 1rem 0 1.15rem; gap: .85rem; }
+      .exercise-header { flex-direction: column; align-items: stretch; }
+      .exercise-actions { justify-content: flex-start; }
+      .bilingual-grid.is-split { grid-template-columns: 1fr; gap: 1rem; }
+      .bilingual-grid.is-split .lang-col-ne {
+        border-left: 0;
+        border-top: 1px solid var(--outline-variant);
+        padding: .85rem 0 0;
+      }
+      .solution-box { padding-top: .75rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1068,13 +1335,11 @@
         <div class="header-copy">
           <div class="kicker">
             <i data-lucide="book-open" aria-hidden="true"></i>
-            <span>Grade 7 Complete Study Guide · कक्षा ७ अभ्यास समाधान</span>
+            <span>CLASS 7 · HEALTH, PHYSICAL & CREATIVE ARTS</span>
           </div>
-          <h1 class="title">Health, Physical &amp; Creative Arts — Exercise Solutions</h1>
+          <h1 class="title" id="page-title" lang="en">Health, Physical &amp; Creative Arts</h1>
           <p class="lede">
-            Complete chapter-by-chapter questions and model answers across all 13 units in both
-            <strong>English</strong> and <strong class="ne-text" lang="ne">नेपाली</strong>.
-            Track your study progress, bookmark key questions, and toggle Practice Mode for self-testing.
+            13 units · 78 exercises · English and नेपाली
           </p>
         </div>
         <div class="header-actions">
@@ -1092,31 +1357,31 @@
       <!-- Top Summary Metrics (Vitals status cards) -->
       <section class="metrics-grid" aria-label="Study Overview">
         <div class="status-card" data-status="info">
-          <span class="metric-label">Curriculum Coverage</span>
+          <span class="metric-label">Units</span>
           <span class="metric-value" id="metric-chapters">13 Chapters</span>
           <span class="metric-caption">Health · Physical · Creative Arts</span>
         </div>
 
         <div class="status-card" data-status="info">
-          <span class="metric-label">Solved Exercises</span>
+          <span class="metric-label">Exercises</span>
           <span class="metric-value" id="metric-total">78 Questions</span>
           <span class="metric-caption">Bilingual EN &amp; नेपाली answers</span>
         </div>
 
         <div class="status-card" data-status="ok">
-          <span class="metric-label">Study Progress</span>
+          <span class="metric-label">Reviewed</span>
           <span class="metric-value" id="metric-reviewed">0 / 78 Reviewed</span>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-range-band" title="Target mastery range (70–100%)"></div>
             <div class="progress-fill" id="progress-fill-bar"></div>
           </div>
-          <span class="metric-caption is-ok" id="metric-progress-caption">Start reviewing any chapter below</span>
+          <span class="metric-caption is-ok" id="metric-progress-caption">Questions marked as reviewed</span>
         </div>
 
         <div class="status-card" data-status="info">
-          <span class="metric-label">Saved Bookmarks</span>
+          <span class="metric-label">Saved</span>
           <span class="metric-value" id="metric-bookmarks">0 Saved</span>
-          <span class="metric-caption" id="metric-bookmark-caption">Bookmark tough questions to revisit</span>
+          <span class="metric-caption" id="metric-bookmark-caption">Saved questions for revision</span>
         </div>
       </section>
 
@@ -1124,7 +1389,7 @@
       <section class="controls-panel" aria-label="Search and Display Controls">
         <div class="controls-row">
           <div class="field-group">
-            <label class="field-label" for="search-input">Search Questions &amp; Answers (EN / नेपाली)</label>
+            <label class="field-label" for="search-input">Search exercises · English / नेपाली</label>
             <div class="input-wrap">
               <i data-lucide="search" class="input-icon" aria-hidden="true"></i>
               <input
@@ -1138,7 +1403,7 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="strand-filter">Subject Strand</label>
+            <label class="field-label" for="strand-filter">Subject area</label>
             <select id="strand-filter" class="select-input" onchange="handleStrandChange(this.value)">
               <option value="all">All 3 Strands (Units 1–13)</option>
               <option value="health">Health Education (Units 1–5)</option>
@@ -1148,7 +1413,7 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="type-filter">Exercise Type</label>
+            <label class="field-label" for="type-filter">Question format</label>
             <select id="type-filter" class="select-input" onchange="handleTypeChange(this.value)">
               <option value="all">All Question Types</option>
               <option value="Objective">Objective / Quick Check</option>
@@ -1194,7 +1459,7 @@
       <!-- Mobile Chapter Jump Selector -->
       <div class="mobile-chapter-bar" id="mobile-chapter-bar">
         <div class="field-group">
-          <label class="field-label" for="mobile-chapter-select">Jump to Chapter (Units 1–13)</label>
+          <label class="field-label" for="mobile-chapter-select">Go to unit</label>
           <select id="mobile-chapter-select" class="select-input" onchange="selectChapter(Number(this.value))"></select>
         </div>
       </div>
@@ -1214,7 +1479,7 @@
         <!-- Sticky Chapter Navigation Rail -->
         <aside class="chapter-rail" id="chapter-rail" aria-label="Chapter Directory">
           <h2 class="rail-heading">
-            <span>All 13 Chapters</span>
+            <span>Contents · 13 units</span>
             <span class="ch-progress-pill" id="rail-total-pill">0/78</span>
           </h2>
           <div id="chapter-rail-content"></div>

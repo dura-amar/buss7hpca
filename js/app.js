@@ -313,6 +313,18 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
 
     // Sync button states
     function syncControlButtons() {
+      const pageTitle = document.getElementById(`page-title`);
+      if (pageTitle) {
+        const nepaliSelected = appState.languageMode === `ne`;
+        pageTitle.textContent = nepaliSelected
+          ? `स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला`
+          : `Health, Physical & Creative Arts`;
+        pageTitle.setAttribute(`lang`, nepaliSelected ? `ne` : `en`);
+        document.title = nepaliSelected
+          ? `स्वास्थ्य, शारीरिक तथा सिर्जनात्मक कला | कक्षा ७`
+          : `Health, Physical & Creative Arts | Grade 7`;
+      }
+
       const langIds = [`both`, `en`, `ne`];
       langIds.forEach((id) => {
         const el = document.getElementById(`lang-${id}`);
