@@ -487,15 +487,26 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     // Render Single Exercise Card
 
     function formatQuestionText(question, language) {
-      const isFillIn = /fill in the blanks|खाली ठाउँ भर्नुहोस्/i.test(question);
-      if (!isFillIn) return question;
+      // Split clearly structured textbook prompts into one subquestion per line.
+      const isStructured = /fill in the blanks|true\\s*\\/\\s*false|state\\s+true\\s+or\\s+false|choose the correct|match the following|खाली ठाउँ भर्नुहोस्|ठिक वा बेठिक|सही वा गलत|मिलाउनुहोस्/i.test(question);
+      if (!isStructured) return question;
 
-      const firstPart = question.match(/^.*?(?=\s*\([a-zक-ह]\)\s*)/i);
-      const items = [...question.matchAll(/\(([a-zक-ह])\)\s*([\s\S]*?)(?=\s*\([a-zक-ह]\)\s*|$)/gi)];
+      const markerPattern = /\\(([a-z]|[क-ह])\\)\\s*/gi;
+      const markers = [...question.matchAll(markerPattern)];
+      if (markers.length < 2) return question;
+
+      const intro = question.slice(0, markers[0].index).trim();
+      const items = markers.map((marker, index) => {
+        const itemStart = marker.index + marker[0].length;
+        const itemEnd = index + 1 < markers.length ? markers[index + 1].index : question.length;
+        return { label: marker[1], text: question.slice(itemStart, itemEnd).trim() };
+      }).filter((item) => item.text);
+
       if (items.length < 2) return question;
-
-      const intro = firstPart ? firstPart[0].trim() : (language === "ne" ? "खाली ठाउँ भर्नुहोस्:" : "Fill in the blanks:");
-      return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list" type="a">${items.map((item) => `<li><span class="fill-blank-label">(${item[1]})</span> ${item[2].trim()}</li>`).join("")}</ol>`;
+      const list = items.map((item) =>
+        `<li><span class="fill-blank-label">(${item.label})</span><span>${item.text}</span></li>`
+      ).join("");
+      return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list">${list}</ol>`;
     }
 
     function renderExerciseCard(ch, ex) {
@@ -545,13 +556,13 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
               ${showEn ? `
                 <div>
                   <span class="lang-badge">Question · English</span>
-                  <p class="question-text">${formatQuestionText(ex.qEn, `en`)}</p>
+                  <div class="question-text">${formatQuestionText(ex.qEn, `en`)}</div>
                 </div>
               ` : ``}
               ${showNe ? `
                 <div class="${appState.languageMode === `both` ? `lang-col-ne` : ``}">
                   <span class="lang-badge">प्रश्न · नेपाली</span>
-                  <p class="question-text ne-text" lang="ne">${formatQuestionText(ex.qNe, `ne`)}</p>
+                  <div class="question-text ne-text" lang="ne">${formatQuestionText(ex.qNe, `ne`)}</div>
                 </div>
               ` : ``}
             </div>
