@@ -15,7 +15,7 @@ function answerParagraph(value) {
   const source = String(value).trim();
   // Accept inline and line-separated lists, closing-parenthesis markers, and
   // multi-digit numbering (for example 1), 2), ... 10)).
-  const markerPattern = /(^|[\\s;])((?:[0-9]{1,2}|[०-९]{1,2}|[a-z]|[क-ह])[.)])\\s+/gim;
+  const markerPattern = /(^|[\s;])((?:[0-9]{1,2}|[०-९]{1,2}|[a-z]|[क-ह])[.)])\s+/gim;
   const markers = [...source.matchAll(markerPattern)].map((match) => ({
     label: match[2].slice(0, -1),
     index: match.index + match[1].length,
@@ -38,7 +38,7 @@ function answerParagraph(value) {
   const isLettered = isEnglishLettered || isNepaliLettered;
 
   if (!isNumbered && !isLettered) {
-    return "<p>" + escapeExerciseHtml(source).replace(/\\n/g, "<br>") + "</p>";
+    return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
 
   const intro = source.slice(0, markers[0].index).trim();
@@ -48,7 +48,7 @@ function answerParagraph(value) {
   }).filter((item) => item.text);
 
   if (items.length < 2) {
-    return "<p>" + escapeExerciseHtml(source).replace(/\\n/g, "<br>") + "</p>";
+    return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
 
   const keepLabel = isNepaliNumbered || isNepaliLettered;
@@ -56,7 +56,7 @@ function answerParagraph(value) {
     const label = keepLabel
       ? '<span class="solution-list-label">' + escapeExerciseHtml(item.label) + '.</span> '
       : "";
-    return "<li>" + label + escapeExerciseHtml(item.text).replace(/\\n/g, "<br>") + "</li>";
+    return "<li>" + label + escapeExerciseHtml(item.text).replace(/\n/g, "<br>") + "</li>";
   }).join("");
   const listTag = (isNumbered && !isNepaliNumbered) || isEnglishLettered ? "ol" : "ul";
   const listType = isEnglishLettered ? ' type="a"' : "";
