@@ -27,7 +27,8 @@ function answerParagraph(value) {
   const digitOrder = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
   const nepaliDigitOrder = ["१", "२", "३", "४", "५", "६", "७", "८", "९"];
   const labels = numericLabels.map((label) => label.toLowerCase());
-  const isNumbered = isSequential(labels, digitOrder) || isSequential(labels, nepaliDigitOrder);
+  const isNepaliNumbered = isSequential(labels, nepaliDigitOrder);
+  const isNumbered = isSequential(labels, digitOrder) || isNepaliNumbered;
   const isLettered = isSequential(labels, latinOrder) || isSequential(numericLabels, nepaliOrder);
   if (!isNumbered && !isLettered) {
     return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
@@ -41,12 +42,12 @@ function answerParagraph(value) {
     return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
   const listItems = items.map((item) => {
-    const label = isLettered && !/^[a-z]$/i.test(item.label)
+    const label = (isLettered && !/^[a-z]$/i.test(item.label)) || isNepaliNumbered
       ? '<span class="solution-list-label">' + escapeExerciseHtml(item.label) + '.</span> '
       : "";
     return "<li>" + label + escapeExerciseHtml(item.text).replace(/\n/g, "<br>") + "</li>";
   }).join("");
-  const listTag = isNumbered || (isLettered && /^[a-z]$/i.test(items[0].label)) ? "ol" : "ul";
+  const listTag = (isNumbered && !isNepaliNumbered) || (isLettered && /^[a-z]$/i.test(items[0].label)) ? "ol" : "ul";
   const listType = isLettered && listTag === "ol" ? ' type="a"' : "";
   return (intro ? "<p>" + escapeExerciseHtml(intro) + "</p>" : "") +
     "<" + listTag + ' class="solution-answer-list"' + listType + ">" + listItems + "</" + listTag + ">";
