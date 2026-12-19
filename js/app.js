@@ -589,7 +589,7 @@ const EXERCISE_DATA_PROMISE = fetch(EXERCISE_DATA_URL, { cache: "no-store" })
       const options = language === "en" ? ex.optionsEn : ex.optionsNe;
       let html = "";
       if (options && options.length) {
-        html += '<ol class="exercise-options">' + options.map((option) => '<li>' + escapeExerciseHtml(option) + '</li>').join("") + '</ol>';
+        html += '<ul class="exercise-options">' + options.map((option) => '<li>' + escapeExerciseHtml(option) + '</li>').join("") + '</ul>';
       }
       if (ex.sourceType === "match" && ex.pairs && ex.pairs.length) {
         const leftKey = language === "en" ? "left_en" : "left_np";
