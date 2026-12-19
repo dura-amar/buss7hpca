@@ -1331,7 +1331,9 @@
       padding-left: 1.5rem;
     }
     .answer-content li { margin: 0 0 .35rem; }
-    .answer-content .solution-answer-list { padding-left: 1.5rem; margin: .4rem 0 .7rem; }
+    .answer-content .solution-answer-list { display: block; padding-left: 1.5rem; margin: .4rem 0 .7rem; }
+    .answer-content ul.solution-answer-list { list-style: none; padding-left: 0; }
+    .answer-content ol.solution-answer-list { list-style-position: outside; }
     .answer-content .solution-answer-list li { padding-left: .15rem; }
     .answer-content .solution-list-label { font-weight: 600; }
     .chapter-section { min-width: 0; }
@@ -1568,6 +1570,6 @@
 
   <script src="data/chapters.js"></script>
 
-  <script src="js/app.js?v=exercise-json-20261219-2"></script>
+  <script src="js/app.js?v=answer-lists-20261219-3"></script>
 </body>
 </html>

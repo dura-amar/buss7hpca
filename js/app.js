@@ -13,42 +13,53 @@ function escapeExerciseHtml(value) {
 function answerParagraph(value) {
   if (!value) return "<p>—</p>";
   const source = String(value).trim();
-  const markerPattern = /(^|\s)([1-9]|[०-९]|[a-z]|[क-ह])[.)]\s+/gim;
+  // Accept inline and line-separated lists, closing-parenthesis markers, and
+  // multi-digit numbering (for example 1), 2), ... 10)).
+  const markerPattern = /(^|[\s;])((?:[0-9]{1,2}|[०-९]{1,2}|[a-z]|[क-ह])[.)])\s+/gim;
   const markers = [...source.matchAll(markerPattern)].map((match) => ({
-    label: match[2],
+    label: match[2].slice(0, -1),
     index: match.index + match[1].length,
     contentStart: match.index + match[0].length
   }));
   const isSequential = (labels, expected) =>
     labels.length >= 2 && labels.every((label, index) => label.toLowerCase() === expected[index]);
-  const numericLabels = markers.map((item) => item.label);
-  const latinOrder = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
-  const nepaliOrder = ["क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ"];
-  const digitOrder = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-  const nepaliDigitOrder = ["१", "२", "३", "४", "५", "६", "७", "८", "९"];
-  const labels = numericLabels.map((label) => label.toLowerCase());
+  const latinOrder = "abcdefghijklmnopqrstuvwxyz".split("");
+  const nepaliOrder = ["क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ", "ट", "ठ", "ड", "ढ", "ण", "त", "थ", "द", "ध", "न", "प", "फ", "ब", "भ", "म", "य", "र", "ल", "व", "श", "ष", "स", "ह"];
+  const digitOrder = Array.from({ length: 20 }, (_, index) => String(index + 1));
+  const nepaliDigitOrder = Array.from({ length: 20 }, (_, index) =>
+    String(index + 1).replace(/[0-9]/g, (digit) => "०१२३४५६७८९"[Number(digit)])
+  );
+  const labels = markers.map((item) => item.label.toLowerCase());
   const isNepaliNumbered = isSequential(labels, nepaliDigitOrder);
-  const isNumbered = isSequential(labels, digitOrder) || isNepaliNumbered;
-  const isLettered = isSequential(labels, latinOrder) || isSequential(numericLabels, nepaliOrder);
+  const isEnglishNumbered = isSequential(labels, digitOrder);
+  const isEnglishLettered = isSequential(labels, latinOrder);
+  const isNepaliLettered = isSequential(labels, nepaliOrder);
+  const isNumbered = isEnglishNumbered || isNepaliNumbered;
+  const isLettered = isEnglishLettered || isNepaliLettered;
+
   if (!isNumbered && !isLettered) {
     return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
+
   const intro = source.slice(0, markers[0].index).trim();
   const items = markers.map((marker, index) => {
     const end = index + 1 < markers.length ? markers[index + 1].index : source.length;
     return { label: marker.label, text: source.slice(marker.contentStart, end).trim() };
   }).filter((item) => item.text);
+
   if (items.length < 2) {
     return "<p>" + escapeExerciseHtml(source).replace(/\n/g, "<br>") + "</p>";
   }
+
+  const keepLabel = isNepaliNumbered || isNepaliLettered;
   const listItems = items.map((item) => {
-    const label = (isLettered && !/^[a-z]$/i.test(item.label)) || isNepaliNumbered
+    const label = keepLabel
       ? '<span class="solution-list-label">' + escapeExerciseHtml(item.label) + '.</span> '
       : "";
     return "<li>" + label + escapeExerciseHtml(item.text).replace(/\n/g, "<br>") + "</li>";
   }).join("");
-  const listTag = (isNumbered && !isNepaliNumbered) || (isLettered && /^[a-z]$/i.test(items[0].label)) ? "ol" : "ul";
-  const listType = isLettered && listTag === "ol" ? ' type="a"' : "";
+  const listTag = (isNumbered && !isNepaliNumbered) || isEnglishLettered ? "ol" : "ul";
+  const listType = isEnglishLettered ? ' type="a"' : "";
   return (intro ? "<p>" + escapeExerciseHtml(intro) + "</p>" : "") +
     "<" + listTag + ' class="solution-answer-list"' + listType + ">" + listItems + "</" + listTag + ">";
 }
