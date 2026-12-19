@@ -1,20 +1,81 @@
-/* Application behaviour. Chapter metadata and exercise data are loaded separately. */
-/* Check dependencies early, but keep handlers in the global scope for inline controls. */
-const DATA_READY = Array.isArray(window.CHAPTERS) && window.CHAPTERS.length > 0 && !!window.EXERCISES_BY_CHAPTER;
-if (!DATA_READY) {
-  document.addEventListener("DOMContentLoaded", () => {
-    const target = document.getElementById("study-container");
-    if (target) target.innerHTML = `
-      <section class="load-error" role="alert">
-        <strong>Study content could not be loaded.</strong>
-        <p>Please refresh the page. If the problem continues, the chapter data files may not have been published correctly.</p>
-        <button class="btn btn-primary" type="button" onclick="window.location.reload()">Reload page</button>
-      </section>`;
-  });
-}
+/* Application behaviour. Exercise content is loaded from the official JSON source. */
 const CHAPTERS = window.CHAPTERS || [];
-const EXERCISES_BY_CHAPTER = window.EXERCISES_BY_CHAPTER || {};
-const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER[ch.id] || []).length, 0);
+let EXERCISES_BY_CHAPTER = {};
+let TOTAL_EXERCISES = 0;
+let DATA_READY = false;
+
+function escapeExerciseHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
+}
+
+function answerParagraph(value) {
+  return value ? "<p>" + escapeExerciseHtml(value).replace(/\n/g, "<br>") + "</p>" : "<p>—</p>";
+}
+
+const EXERCISE_DATA_PROMISE = fetch("data/exercise-solutions.json")
+  .then((response) => {
+    if (!response.ok) throw new Error("Exercise JSON could not be loaded (" + response.status + ").");
+    return response.json();
+  })
+  .then((source) => {
+    if (!source || !Array.isArray(source.chapters) || source.chapters.length !== 13) {
+      throw new Error("The exercise JSON does not contain all 13 chapters.");
+    }
+    const typeLabels = {
+      mcq: ["Multiple Choice", "बहुवैकल्पिक प्रश्न"],
+      true_false: ["True / False", "सही / गलत"],
+      fill_blanks: ["Fill in the Blanks", "खाली ठाउँ भर्नुहोस्"],
+      match: ["Matching", "जोडा मिलाउनुहोस्"],
+      qa: ["Question / Answer", "प्रश्न / उत्तर"]
+    };
+    source.chapters.forEach((sourceChapter) => {
+      const chapter = CHAPTERS.find((item) => item.id === sourceChapter.chapter_number);
+      if (chapter) {
+        chapter.titleEn = sourceChapter.chapter_title_en;
+        chapter.titleNe = sourceChapter.chapter_title_np;
+        // The old chapter summaries were not part of the supplied exercise source.
+        chapter.takeawayEn = "";
+        chapter.takeawayNe = "";
+      }
+    });
+    EXERCISES_BY_CHAPTER = Object.fromEntries(source.chapters.map((chapter) => [
+      chapter.chapter_number,
+      (chapter.exercises || []).map((item, index) => {
+        const labels = typeLabels[item.type] || typeLabels.qa;
+        let answerEn = answerParagraph(item.answer_en);
+        let answerNe = answerParagraph(item.answer_np);
+        if (item.type === "mcq") {
+          answerEn = answerParagraph(item.answer_en ? "Correct answer: " + item.answer_en : "");
+          answerNe = answerParagraph(item.answer_np ? "सही उत्तर: " + item.answer_np : "");
+        }
+        if (item.type === "match" && Array.isArray(item.pairs)) {
+          const rowsEn = item.pairs.map((pair) => "<tr><td>" + escapeExerciseHtml(pair.left_en) + "</td><td>" + escapeExerciseHtml(pair.right_en) + "</td></tr>").join("");
+          const rowsNe = item.pairs.map((pair) => "<tr><td>" + escapeExerciseHtml(pair.left_np) + "</td><td>" + escapeExerciseHtml(pair.right_np) + "</td></tr>").join("");
+          answerEn = "<table class='answer-match-table'><tbody>" + rowsEn + "</tbody></table>";
+          answerNe = "<table class='answer-match-table'><tbody>" + rowsNe + "</tbody></table>";
+        }
+        return {
+          id: chapter.chapter_number + "-" + (index + 1),
+          num: item.question_number,
+          type: item.type,
+          typeLabel: labels[0],
+          typeNe: labels[1],
+          qEn: item.question_en || "",
+          qNe: item.question_np || "",
+          aEn: answerEn,
+          aNe: answerNe,
+          optionsEn: item.options_en || [],
+          optionsNe: item.options_np || [],
+          pairs: item.pairs || [],
+          sourceType: item.type
+        };
+      })
+    ]));
+    TOTAL_EXERCISES = Object.values(EXERCISES_BY_CHAPTER).reduce((sum, items) => sum + items.length, 0);
+    DATA_READY = true;
+  });
 
     // Persistence helpers via notebookAppApi
     async function savePersistedState() {
@@ -509,6 +570,24 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
       return `<span class="fill-blank-instruction">${intro}</span><ol class="fill-blank-list">${list}</ol>`;
     }
 
+    function renderExerciseExtras(ex, language) {
+      const options = language === "en" ? ex.optionsEn : ex.optionsNe;
+      let html = "";
+      if (options && options.length) {
+        html += '<ol class="exercise-options">' + options.map((option) => '<li>' + escapeExerciseHtml(option) + '</li>').join("") + '</ol>';
+      }
+      if (ex.sourceType === "match" && ex.pairs && ex.pairs.length) {
+        const leftKey = language === "en" ? "left_en" : "left_np";
+        const rightKey = language === "en" ? "right_en" : "right_np";
+        html += '<div class="matching-prompt"><div><strong>' + (language === "en" ? "Column A" : "समूह क") + '</strong><ol>' +
+          ex.pairs.map((pair) => '<li>' + escapeExerciseHtml(pair[leftKey]) + '</li>').join("") +
+          '</ol></div><div><strong>' + (language === "en" ? "Column B" : "समूह ख") + '</strong><ol>' +
+          ex.pairs.map((pair) => '<li>' + escapeExerciseHtml(pair[rightKey]) + '</li>').join("") +
+          '</ol></div></div>';
+      }
+      return html;
+    }
+
     function renderExerciseCard(ch, ex) {
       const isReviewed = appState.reviewedIds.includes(ex.id);
       const isBookmarked = appState.bookmarkedIds.includes(ex.id);
@@ -526,7 +605,7 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
             <div class="exercise-header">
               <div class="exercise-meta">
                 <span class="q-number">${prefix}Question ${ex.num}</span>
-                <span class="chip" data-status="info">${ex.type} · <span class="ne-text" lang="ne">${ex.typeNe}</span></span>
+                <span class="chip" data-status="info">${ex.typeLabel} · <span class="ne-text" lang="ne">${ex.typeNe}</span></span>
                 ${isReviewed ? `<span class="chip">Reviewed</span>` : ``}
               </div>
               <div class="exercise-actions">
@@ -557,12 +636,14 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
                 <div>
                   <span class="lang-badge">Question · English</span>
                   <div class="question-text">${formatQuestionText(ex.qEn, `en`)}</div>
+                  ${renderExerciseExtras(ex, "en")}
                 </div>
               ` : ``}
               ${showNe ? `
                 <div class="${appState.languageMode === `both` ? `lang-col-ne` : ``}">
                   <span class="lang-badge">प्रश्न · नेपाली</span>
                   <div class="question-text ne-text" lang="ne">${formatQuestionText(ex.qNe, `ne`)}</div>
+                  ${renderExerciseExtras(ex, "ne")}
                 </div>
               ` : ``}
             </div>
@@ -653,11 +734,6 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
                 </div>
               </div>
 
-              <div class="chapter-takeaway">
-                <span class="takeaway-heading">Chapter Core Takeaway · मुख्य सारांश</span>
-                ${showEn ? `<p class="takeaway-body">${ch.takeawayEn}</p>` : ``}
-                ${showNe ? `<p class="takeaway-body ne-text" lang="ne">${ch.takeawayNe}</p>` : ``}
-              </div>
             </div>
 
             <div class="exercises-list">
@@ -720,7 +796,13 @@ const TOTAL_EXERCISES = CHAPTERS.reduce((sum, ch) => sum + (EXERCISES_BY_CHAPTER
     }
 
     async function initApp() {
-      if (!DATA_READY) return;
+      try {
+        await EXERCISE_DATA_PROMISE;
+      } catch (error) {
+        const target = document.getElementById("study-container");
+        if (target) target.innerHTML = '<section class="load-error" role="alert"><strong>Exercise content could not be loaded.</strong><p>' + escapeExerciseHtml(error.message) + '</p><button class="btn btn-primary" type="button" onclick="window.location.reload()">Reload page</button></section>';
+        return;
+      }
       await loadPersistedState();
       restoreChapterSidebarState();
       renderAll();
