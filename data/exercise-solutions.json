@@ -576,8 +576,8 @@
             "ग. रातो",
             "घ. सेतो"
           ],
-          "answer_en": "a. Green",
-          "answer_np": "क. हरियो"
+          "answer_en": "b. Yellow",
+          "answer_np": "ख. पहेँलो"
         },
         {
           "question_number": "2.a",
@@ -1068,8 +1068,8 @@
             "३. सम",
             "४. स्वर"
           ],
-          "answer_en": "iv. Swar / Naad",
-          "answer_np": "४. स्वर / नाद"
+          "answer_en": "i. Naad",
+          "answer_np": "१. नाद"
         },
         {
           "question_number": "1.b",
@@ -1283,8 +1283,8 @@
             "(ग) पेट",
             "(घ) भौं"
           ],
-          "answer_en": "(b) Nose / (a) Lips",
-          "answer_np": "(ख) नाक / (क) ओठ"
+          "answer_en": "(c) Stomach",
+          "answer_np": "(ग) पेट"
         },
         {
           "question_number": "1.E",
